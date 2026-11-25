@@ -11,223 +11,773 @@
   <meta name="description" content="Die Angebote von 15 Supermärkten in deiner Region, daraus ein günstiger KI-Wochenplan mit Rezepten und Einkaufsliste. Kostenlos für iPhone und Android." />
   <link rel="canonical" href="https://schlaukorb.app/" />
   <meta name="theme-color" content="#10B981" />
+  <meta name="color-scheme" content="light" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+
+  <meta property="og:site_name" content="Schlaukorb" />
   <meta property="og:title" content="Schlaukorb – Supermarkt-Angebote &amp; KI-Wochenplan" />
   <meta property="og:description" content="Die Angebote von 15 Supermärkten in deiner Region, daraus ein günstiger Wochenplan mit Rezepten und Einkaufsliste. Für iPhone und Android." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://schlaukorb.app/" />
   <meta property="og:locale" content="de_DE" />
+  <meta property="og:image" content="https://schlaukorb.app/assets/img/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Schlaukorb: Wochenplan aus den Supermarkt-Angeboten der Woche, in der App auf dem iPhone" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Schlaukorb – Supermarkt-Angebote &amp; KI-Wochenplan" />
+  <meta name="twitter:description" content="Die Angebote von 15 Supermärkten in deiner Region, daraus ein günstiger Wochenplan mit Rezepten und Einkaufsliste." />
+  <meta name="twitter:image" content="https://schlaukorb.app/assets/img/og.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="/assets/img/screen-wochenplan-720.webp" type="image/webp" />
+
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --paper: #FBF7EE;
+      --paper-2: #F3EDDF;
+      --card: #FFFFFF;
+      --ink: #10201A;
+      --muted: #4A5951;
+      --line: #E3DCCB;
+      --green: #10B981;
+      --green-ink: #047857;
+      --green-deep: #064E3B;
+      --green-soft: #E3F5EC;
+      --sticker: #FFD43B;
+      --red: #C8261E;
+      --radius: 18px;
+      --wrap: 1160px;
+      --display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+      --body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
     body {
-      font-family: 'Bricolage Grotesque', -apple-system, 'Segoe UI', sans-serif;
-      background: linear-gradient(160deg, #10B981 0%, #059669 100%);
-      color: #fff; min-height: 100vh;
-      display: flex; flex-direction: column;
+      font-family: var(--body); font-size: 17px; line-height: 1.55;
+      color: var(--ink); background: var(--paper);
+      overflow-x: hidden;
     }
-    main {
-      min-height: 88vh; display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      text-align: center; padding: 48px 20px;
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: var(--green-ink); }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px;
     }
-    .logo { font-size: 64px; line-height: 1; }
-    h1 { font-size: 44px; font-weight: 800; letter-spacing: -1px; margin: 16px 0 8px; }
-    .tagline { font-size: 20px; font-weight: 600; opacity: 0.95; margin-bottom: 16px; }
-    .intro { max-width: 620px; font-size: 18px; line-height: 1.5; opacity: 0.95; margin-bottom: 28px; }
-    .features {
-      display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
-      margin-bottom: 36px;
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+    h1, h2, h3 { font-family: var(--display); line-height: 1.08; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(30px, 4.4vw, 48px); font-weight: 800; }
+    h3 { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+    .kicker {
+      display: inline-block; font-family: var(--display); font-weight: 800;
+      font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green-ink);
+      margin-bottom: 12px;
     }
-    .chip {
-      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 24px; padding: 8px 18px; font-size: 15px; font-weight: 600;
-    }
-    .badges { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
-    .badge {
-      display: flex; align-items: center; gap: 10px;
-      background: #0B1F18; color: #fff; text-decoration: none;
-      border-radius: 14px; padding: 12px 22px; min-width: 200px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.18);
-      text-align: left;
-    }
-    .badge:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,0.25); }
-    .badge .icon { font-size: 26px; }
-    .badge .small { font-size: 11px; opacity: 0.75; display: block; }
-    .badge .big { font-size: 17px; font-weight: 700; }
-    .stores { margin-top: 36px; font-size: 14px; opacity: 0.85; }
-    .ratgeber-link { margin-top: 20px; font-size: 16px; }
-    .ratgeber-link a { color: #fff; font-weight: 700; text-decoration: underline; }
+    .lead { font-size: 19px; color: var(--muted); max-width: 46ch; }
+    .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 10; }
+    .skip:focus { left: 8px; }
 
-    .content { background: #fff; color: #0B1F18; }
-    .wrap { max-width: 760px; margin: 0 auto; padding: 56px 20px 64px; }
-    .content h2 { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; margin: 48px 0 16px; }
-    .content h2:first-child { margin-top: 0; }
-    .content h3 { font-size: 19px; font-weight: 700; margin: 22px 0 6px; }
-    .content p, .content li { font-size: 17px; line-height: 1.6; color: #22352D; }
-    .content a { color: #047857; font-weight: 700; }
-    .steps { list-style: none; counter-reset: step; display: grid; gap: 12px; }
-    .steps li {
-      counter-increment: step; position: relative;
-      background: #F0FAF5; border-radius: 16px; padding: 16px 18px 16px 62px;
+    /* ── Kopfzeile ───────────────────────────────── */
+    .top { position: sticky; top: 0; z-index: 5; background: rgba(251,247,238,0.92); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; }
+    .top.scrolled { border-bottom-color: var(--line); }
+    .top .wrap { display: flex; align-items: center; gap: 24px; height: 68px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -0.02em; }
+    .brand img { width: 36px; height: 36px; border-radius: 10px; }
+    .nav { display: flex; gap: 22px; margin-left: auto; }
+    .nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+    .nav a:hover { color: var(--green-ink); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-weight: 700; font-size: 15px; text-decoration: none; border-radius: 999px;
+      padding: 11px 20px; background: var(--ink); color: #fff; white-space: nowrap;
+      transition: transform .15s ease;
     }
-    .steps li::before {
-      content: counter(step); position: absolute; left: 16px; top: 15px;
-      width: 32px; height: 32px; border-radius: 50%;
-      background: #10B981; color: #fff; font-weight: 800; font-size: 16px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .chains { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .chains li {
-      background: #F0FAF5; border: 1px solid #CDEEDD; border-radius: 999px;
-      padding: 6px 14px; font-size: 15px; font-weight: 600; color: #0B1F18;
-    }
-    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-    .plan { border: 1px solid #DCEFE5; border-radius: 18px; padding: 20px 22px; }
-    .plan.plus { border: 2px solid #10B981; box-shadow: 0 8px 24px rgba(16,185,129,0.12); }
-    .plan h3 { margin-top: 0; }
-    .plan .price { font-weight: 700; color: #0B1F18; margin-bottom: 10px; }
-    .plan ul { padding-left: 20px; }
-    .plan .note { margin-top: 10px; font-size: 15px; color: #047857; font-weight: 600; }
-    .more { margin-top: 32px; }
-    .cta-bottom { text-align: center; margin-top: 48px; }
-    .cta-bottom p { margin-bottom: 18px; font-weight: 600; }
+    .btn:hover { transform: translateY(-1px); }
+    @media (max-width: 860px) { .nav { display: none; } .top .btn { margin-left: auto; } }
 
-    footer {
-      padding: 20px; text-align: center; font-size: 13px;
-      background: rgba(0,0,0,0.12);
+    /* ── Hero ────────────────────────────────────── */
+    .hero { padding: 56px 0 40px; }
+    .hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+    .hero h1 { font-size: clamp(42px, 6.4vw, 80px); font-weight: 800; letter-spacing: -0.035em; margin-bottom: 20px; }
+    .hero h1 .u { background: linear-gradient(transparent 62%, var(--sticker) 62%, var(--sticker) 92%, transparent 92%); padding: 0 2px; }
+    .hero .lead { margin-bottom: 28px; }
+    .stores-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .store-btn {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+      background: var(--ink); color: #fff; border-radius: 14px; padding: 10px 18px 10px 14px; min-width: 176px;
+      transition: transform .15s ease, box-shadow .15s ease;
     }
-    footer a { color: #fff; text-decoration: underline; opacity: 0.9; margin: 0 10px; }
+    .store-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(16,32,26,.22); }
+    .store-btn svg { width: 26px; height: 26px; flex: none; }
+    .store-btn small { display: block; font-size: 11px; opacity: .8; letter-spacing: .02em; }
+    .store-btn strong { display: block; font-size: 18px; line-height: 1.15; font-family: var(--display); font-weight: 600; }
+    .hero-note { margin-top: 16px; font-size: 15px; color: var(--muted); }
+    .hero-links { margin-top: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; }
+    .hero-links a { font-weight: 700; }
+
+    .hero-visual { position: relative; display: flex; justify-content: center; padding: 10px 0 10px; }
+    .phone {
+      position: relative; width: 300px; border-radius: 46px; padding: 10px;
+      background: #0F1A15; box-shadow: 0 30px 60px -20px rgba(16,32,26,.45), 0 0 0 1px rgba(0,0,0,.2);
+    }
+    .phone img { border-radius: 37px; width: 100%; aspect-ratio: 1179 / 2556; object-fit: cover; background: var(--green); }
+    .phone.sm { width: 236px; border-radius: 38px; padding: 8px; }
+    .phone.sm img { border-radius: 31px; }
+    .receipt {
+      position: absolute; right: -6px; bottom: 54px; width: 212px; transform: rotate(3deg);
+      background: #fff; color: var(--ink); padding: 16px 16px 18px; border-radius: 4px;
+      font-family: ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace; font-size: 13px; line-height: 1.45;
+      box-shadow: 0 14px 30px -10px rgba(16,32,26,.35);
+      -webkit-mask: radial-gradient(circle 6px at 50% 100%, transparent 98%, #000) 0 0 / 14px 100% repeat-x;
+              mask: radial-gradient(circle 6px at 50% 100%, transparent 98%, #000) 0 0 / 14px 100% repeat-x;
+      padding-bottom: 22px;
+    }
+    .receipt .r-title { font-weight: 700; text-align: center; letter-spacing: .06em; margin-bottom: 8px; }
+    .receipt .row { display: flex; justify-content: space-between; gap: 8px; }
+    .receipt hr { border: 0; border-top: 1px dashed #9AA59F; margin: 8px 0; }
+    .receipt .sum { font-weight: 700; font-size: 15px; }
+    .receipt .good { color: var(--green-ink); font-weight: 700; }
+    .receipt .fine { font-size: 11px; color: var(--muted); margin-top: 8px; text-align: center; }
+    .sticker {
+      position: absolute; left: 0; top: 40px; width: 112px; height: 112px; border-radius: 50%;
+      background: var(--sticker); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-family: var(--display); font-weight: 800; text-align: center; line-height: 1.02; transform: rotate(-10deg);
+      box-shadow: 0 10px 22px -8px rgba(16,32,26,.35);
+    }
+    .sticker b { font-size: 34px; letter-spacing: -0.03em; }
+    .sticker span { font-size: 13px; }
+
+    /* ── Prospekt-Streifen ───────────────────────── */
+    .flyer { padding: 36px 0 64px; }
+    .flyer-band {
+      background: var(--card); border-radius: 26px; padding: 28px 28px 24px; position: relative;
+      border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--green);
+    }
+    .flyer-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+    .flyer-head h2 { font-size: clamp(28px, 3.6vw, 40px); }
+    .kw-label {
+      display: inline-block; background: var(--red); color: #fff; font-family: var(--display); font-weight: 800;
+      font-size: 15px; padding: 6px 12px; border-radius: 8px; letter-spacing: .02em; margin-bottom: 10px;
+    }
+    .deals { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .deal {
+      position: relative; display: flex; flex-direction: column; background: #fff;
+      border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 14px; min-width: 0;
+    }
+    .deal-chain { font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+    .deal-pct {
+      position: absolute; top: 8px; right: 8px; background: var(--sticker); color: var(--ink);
+      font-family: var(--display); font-weight: 800; font-size: 15px; padding: 3px 8px; border-radius: 999px; transform: rotate(4deg);
+    }
+    .deal-img { display: flex; align-items: center; justify-content: center; height: 132px; margin: 8px 0 10px; }
+    .deal-img img { max-height: 132px; width: auto; object-fit: contain; }
+    .deal-name { font-weight: 700; font-size: 15px; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .deal-detail { font-size: 13px; color: var(--muted); margin-top: 2px; min-height: 1.4em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .deal-price { margin-top: auto; padding-top: 8px; display: flex; align-items: baseline; gap: 8px; }
+    .deal-price s { color: var(--muted); font-size: 14px; }
+    .deal-price b { font-family: var(--display); font-weight: 800; font-size: 26px; letter-spacing: -0.02em; color: var(--red); }
+    .flyer-foot { margin-top: 18px; font-size: 14px; color: var(--muted); }
+    @media (max-width: 960px) { .deals { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 720px) {
+      .flyer-band { padding: 22px 0 20px; box-shadow: 5px 5px 0 var(--green); }
+      .flyer-head, .flyer-foot { padding: 0 18px; }
+      .deals {
+        display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 18px 8px; gap: 12px;
+        scrollbar-width: thin; -webkit-overflow-scrolling: touch;
+      }
+      .deal { flex: 0 0 168px; scroll-snap-align: start; }
+    }
+
+    /* ── Vom Angebot zum Abendessen ──────────────── */
+    .section { padding: 72px 0; }
+    .section-head { max-width: 720px; margin-bottom: 40px; }
+    .section-head h2 { margin-bottom: 14px; }
+    .chain-steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; counter-reset: s; }
+    .chain-steps li { counter-increment: s; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .chain-steps .phone { margin-bottom: 22px; }
+    .chain-steps h3 { margin-bottom: 8px; display: flex; align-items: center; gap: 10px; justify-content: center; }
+    .chain-steps h3::before {
+      content: counter(s); flex: none; width: 34px; height: 34px; border-radius: 50%;
+      background: var(--green); color: #fff; font-size: 17px; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .chain-steps p { color: var(--muted); max-width: 32ch; }
+    .chain-steps .proof { margin-top: 10px; font-size: 14px; font-weight: 700; color: var(--green-ink); background: var(--green-soft); padding: 4px 10px; border-radius: 999px; }
+    @media (max-width: 900px) { .chain-steps { grid-template-columns: 1fr; gap: 48px; } }
+
+    /* ── Ketten ──────────────────────────────────── */
+    .chains-sec { background: var(--green-deep); color: #fff; }
+    .chains-sec .kicker { color: var(--sticker); }
+    .chains-sec .lead { color: #CFE9DD; }
+    .chains-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: center; }
+    .chain-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+    .chain-list li {
+      font-family: var(--display); font-weight: 800; font-size: clamp(18px, 2vw, 24px); letter-spacing: -0.01em;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); border-radius: 12px; padding: 8px 14px;
+    }
+    .facts { display: flex; gap: 32px; margin-top: 28px; flex-wrap: wrap; }
+    .fact b { display: block; font-family: var(--display); font-weight: 800; font-size: 56px; line-height: 1; letter-spacing: -0.04em; color: var(--sticker); }
+    .fact span { font-size: 15px; color: #CFE9DD; }
+    @media (max-width: 900px) { .chains-grid { grid-template-columns: 1fr; gap: 32px; } }
+
+    /* ── Spotlights ──────────────────────────────── */
+    .spot { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 40px 0; }
+    .spot + .spot { border-top: 1px solid var(--line); }
+    .spot.flip .spot-media { order: 2; }
+    .spot-media { display: flex; justify-content: center; }
+    .spot h3 { font-size: clamp(26px, 3vw, 36px); margin-bottom: 14px; }
+    .spot p { color: var(--muted); max-width: 48ch; }
+    .spot p + p { margin-top: 12px; }
+    .compare { list-style: none; margin-top: 20px; display: grid; gap: 8px; max-width: 420px; }
+    .compare li { display: grid; grid-template-columns: 96px 1fr auto; align-items: center; gap: 12px; font-size: 15px; }
+    .compare .bar { height: 10px; border-radius: 6px; background: var(--line); overflow: hidden; }
+    .compare .bar i { display: block; height: 100%; background: var(--ink); border-radius: 6px; }
+    .compare li:first-child .bar i { background: var(--green); }
+    .compare b { font-variant-numeric: tabular-nums; }
+    .compare-note { font-size: 13px; margin-top: 10px; color: var(--muted); }
+
+    .hf-list { list-style: none; display: grid; gap: 12px; width: 100%; max-width: 440px; }
+    .hf-item { display: grid; grid-template-columns: 76px 1fr auto; gap: 14px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 10px 14px 10px 10px; }
+    .hf-item .deal-img { height: 68px; margin: 0; }
+    .hf-item .deal-img img { max-height: 68px; }
+    .hf-text { display: flex; flex-direction: column; min-width: 0; }
+    .hf-text .deal-price { padding-top: 2px; }
+    .hf-text .deal-price b { font-size: 20px; }
+    .hf-badge { display: flex; flex-direction: column; align-items: center; min-width: 68px; border-radius: 10px; padding: 6px 6px 5px; color: #fff; text-align: center; }
+    .hf-num { font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1; }
+    .hf-label { font-size: 10.5px; font-weight: 700; line-height: 1.2; margin-top: 2px; }
+    .hf-1 { background: #9B2C2C; } .hf-2 { background: #C05621; } .hf-3 { background: #2B6CB0; } .hf-4 { background: #2F855A; } .hf-5 { background: #1F5130; }
+    .hf-caption { font-size: 13px; color: var(--muted); margin-top: 10px; max-width: 440px; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .tags span { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 14px; font-weight: 600; }
+
+    .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-top: 40px; border-top: 1px solid var(--line); }
+    .duo-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: grid; grid-template-columns: 1fr 150px; gap: 20px; align-items: center; overflow: hidden; }
+    .duo-card h3 { margin-bottom: 10px; }
+    .duo-card p { color: var(--muted); font-size: 16px; }
+    .duo-card .phone.xs { width: 150px; border-radius: 26px; padding: 6px; align-self: start; }
+    .duo-card .phone.xs img { border-radius: 21px; }
+    .duo-card.text-only { grid-template-columns: 1fr; }
+    .share-demo { margin-top: 18px; display: grid; gap: 8px; max-width: 320px; }
+    .share-demo div { display: flex; align-items: center; gap: 10px; background: var(--paper); border-radius: 10px; padding: 8px 12px; font-size: 15px; }
+    .share-demo i { width: 18px; height: 18px; border-radius: 5px; border: 2px solid var(--green); flex: none; }
+    .share-demo .done i { background: var(--green); }
+    .share-demo .done span:first-of-type { text-decoration: line-through; color: var(--muted); }
+    .share-demo em { margin-left: auto; font-style: normal; font-size: 12px; font-weight: 700; color: var(--green-ink); }
+    @media (max-width: 900px) {
+      .spot { grid-template-columns: 1fr; gap: 28px; }
+      .spot.flip .spot-media { order: 0; }
+      .duo { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) { .duo-card { grid-template-columns: 1fr; } .duo-card .phone.xs { justify-self: center; } }
+
+    /* ── Preise (Kassenbon) ──────────────────────── */
+    .pricing { background: var(--paper-2); }
+    .bons { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 880px; }
+    .bon {
+      background: #fff; padding: 28px 26px 34px; font-family: ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace;
+      font-size: 15px; line-height: 1.55; box-shadow: 0 18px 30px -18px rgba(16,32,26,.35);
+      -webkit-mask: radial-gradient(circle 7px at 50% 100%, transparent 98%, #000) 0 0 / 16px 100% repeat-x;
+              mask: radial-gradient(circle 7px at 50% 100%, transparent 98%, #000) 0 0 / 16px 100% repeat-x;
+    }
+    .bon.plus { outline: 3px solid var(--green); outline-offset: -3px; }
+    .bon h3 { font-family: var(--display); font-size: 26px; margin-bottom: 4px; }
+    .bon .price { font-family: var(--display); font-weight: 800; font-size: 40px; letter-spacing: -0.03em; }
+    .bon .price small { font-size: 16px; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+    .bon .alt { color: var(--muted); font-size: 14px; }
+    .bon hr { border: 0; border-top: 1px dashed #9AA59F; margin: 16px 0; }
+    .bon ul { list-style: none; display: grid; gap: 6px; }
+    .bon li { display: flex; gap: 10px; }
+    .bon li::before { content: "✓"; color: var(--green-ink); font-weight: 700; }
+    .bon .trial { margin-top: 16px; display: inline-block; background: var(--sticker); font-family: var(--display); font-weight: 800; padding: 4px 10px; border-radius: 6px; }
+    .bon .fine { margin-top: 14px; font-size: 12px; color: var(--muted); }
+    @media (max-width: 760px) { .bons { grid-template-columns: 1fr; } }
+
+    /* ── FAQ ─────────────────────────────────────── */
+    .faq-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 48px; align-items: start; }
+    .faq details { border-bottom: 1px solid var(--line); }
+    .faq summary {
+      list-style: none; cursor: pointer; padding: 20px 44px 20px 0; position: relative;
+      font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: -0.01em;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after {
+      content: ""; position: absolute; right: 6px; top: 50%; width: 12px; height: 12px; margin-top: -9px;
+      border-right: 3px solid var(--ink); border-bottom: 3px solid var(--ink); transform: rotate(45deg); transition: transform .2s ease;
+    }
+    .faq details[open] summary::after { transform: rotate(-135deg); margin-top: -3px; }
+    .faq details p { padding: 0 0 20px; color: var(--muted); max-width: 62ch; }
+    .faq details p + p { margin-top: -8px; }
+    @media (max-width: 900px) { .faq-grid { grid-template-columns: 1fr; gap: 16px; } }
+
+    /* ── Schluss ─────────────────────────────────── */
+    .final { padding: 24px 0 80px; }
+    .final-box {
+      background: var(--green); color: var(--ink); border-radius: 30px; padding: 56px 40px;
+      display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 32px; align-items: center; overflow: hidden; position: relative;
+    }
+    .final-box h2 { margin-bottom: 14px; }
+    .final-box p { font-size: 18px; margin-bottom: 26px; max-width: 44ch; }
+    .final-box .store-btn { background: var(--ink); }
+    .final-box { padding-bottom: 0; }
+    .final-box > div:first-child { padding-bottom: 56px; }
+    .final-phone { justify-self: center; align-self: end; transform: rotate(5deg) translateY(40px); margin-top: -10px; box-shadow: 0 20px 40px -14px rgba(6,78,59,.7); }
+    @media (max-width: 760px) {
+      .final-box { grid-template-columns: 1fr; padding: 40px 22px 0; }
+      .final-box > div:first-child { padding-bottom: 0; }
+      .final-phone { width: 200px; transform: rotate(4deg) translateY(30px); }
+    }
+
+    footer { border-top: 1px solid var(--line); padding: 32px 0 40px; font-size: 15px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; }
+    footer nav { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+    footer a { color: var(--ink); font-weight: 600; }
+    footer .copy { margin-left: auto; color: var(--muted); }
+    @media (max-width: 720px) { footer .copy { margin-left: 0; width: 100%; } }
+
+    /* ── Mobil ───────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero { padding: 32px 0 24px; }
+      .hero .wrap { grid-template-columns: 1fr; gap: 36px; }
+      .hero-visual { max-width: 400px; margin: 0 auto; width: 100%; }
+    }
     @media (max-width: 480px) {
-      h1 { font-size: 34px; } .tagline { font-size: 17px; } .intro { font-size: 16px; }
-      .content h2 { font-size: 25px; } .wrap { padding: 44px 16px 52px; }
+      body { font-size: 16px; }
+      .wrap { padding: 0 16px; }
+      .lead { font-size: 17px; }
+      .section { padding: 56px 0; }
+      .phone { width: 248px; border-radius: 40px; padding: 8px; }
+      .phone img { border-radius: 33px; }
+      .receipt { width: 176px; right: -4px; bottom: 30px; font-size: 11.5px; padding: 12px 12px 20px; }
+      .receipt .sum { font-size: 13px; }
+      .sticker { display: none; }
+      .store-btn { min-width: 0; flex: 1 1 140px; padding: 10px 12px; gap: 8px; }
+      .store-btn strong { font-size: 16px; white-space: nowrap; }
+      .facts { gap: 20px; }
+      .fact b { font-size: 44px; }
+      .fact span { font-size: 14px; }
+      .bon { padding: 24px 20px 30px; }
     }
   </style>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Schlaukorb", "alternateName": "Schlaukorb: Angebote & Sparen", "operatingSystem": "iOS, Android", "applicationCategory": "ShoppingApplication", "inLanguage": "de-DE", "url": "https://schlaukorb.app/", "description": "Schlaukorb zeigt jede Woche die Supermarkt-Angebote von 15 Ketten (Lidl, Aldi Nord, Aldi Süd, REWE, Edeka, Kaufland, Penny, Netto, Globus, HIT, Marktkauf, Netto Nord, tegut, Combi, Famila) für dein Bundesland und erstellt mit KI einen günstigen Wochenplan mit Rezepten und Einkaufsliste aus diesen Angeboten.", "offers": [{"@type": "Offer", "price": "0", "priceCurrency": "EUR", "name": "Kostenlos"}, {"@type": "Offer", "price": "7.49", "priceCurrency": "EUR", "name": "Schlaukorb Plus (Monat)"}, {"@type": "Offer", "price": "39.99", "priceCurrency": "EUR", "name": "Schlaukorb Plus (Jahr)"}], "downloadUrl": ["https://apps.apple.com/de/app/id6763761390", "https://play.google.com/store/apps/details?id=com.gert31.korbly"], "areaServed": "DE"}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Schlaukorb", "url": "https://schlaukorb.app/", "email": "hallo@schlaukorb.app", "sameAs": ["https://www.youtube.com/@Schlaukorb", "https://www.tiktok.com/@schlaukorb"]}</script>
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Schlaukorb", "alternateName": "Schlaukorb: Angebote & Sparen", "operatingSystem": "iOS, Android", "applicationCategory": "ShoppingApplication", "inLanguage": "de-DE", "url": "https://schlaukorb.app/", "image": "https://schlaukorb.app/assets/img/icon-512.png", "screenshot": "https://schlaukorb.app/assets/img/screen-wochenplan-720.webp", "description": "Schlaukorb zeigt jede Woche die Supermarkt-Angebote von 15 Ketten (Lidl, Aldi Nord, Aldi Süd, REWE, Edeka, Kaufland, Penny, Netto, Globus, HIT, Marktkauf, Netto Nord, tegut, Combi, Famila) für dein Bundesland und erstellt mit KI einen günstigen Wochenplan mit Rezepten und Einkaufsliste aus diesen Angeboten.", "offers": [{"@type": "Offer", "price": "0", "priceCurrency": "EUR", "name": "Kostenlos"}, {"@type": "Offer", "price": "7.49", "priceCurrency": "EUR", "name": "Schlaukorb Plus (Monat)"}, {"@type": "Offer", "price": "39.99", "priceCurrency": "EUR", "name": "Schlaukorb Plus (Jahr)"}], "downloadUrl": ["https://apps.apple.com/de/app/id6763761390", "https://play.google.com/store/apps/details?id=com.gert31.korbly"], "areaServed": "DE"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Schlaukorb", "url": "https://schlaukorb.app/", "logo": "https://schlaukorb.app/assets/img/icon-512.png", "email": "hallo@schlaukorb.app", "sameAs": ["https://www.youtube.com/@Schlaukorb", "https://www.tiktok.com/@schlaukorb"]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-    {"@type": "Question", "name": "Ist Schlaukorb kostenlos?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Die Angebote, die Suche, Favoriten, die Einkaufsliste und ein Wochenplan pro Woche sind kostenlos. Schlaukorb Plus kostet 7,49 € im Monat oder 39,99 € im Jahr. Plus bringt unbegrenzt viele Wochenpläne, Preisalarme und den vollen Preisverlauf und lässt sich 7 Tage kostenlos testen."}},
-    {"@type": "Question", "name": "Welche Supermärkte sind in Schlaukorb?", "acceptedAnswer": {"@type": "Answer", "text": "15 Ketten: Lidl, Aldi Nord, Aldi Süd, REWE, Edeka, Kaufland, Penny, Netto, Globus, HIT, Marktkauf, Netto Nord, tegut, Combi und Famila. Du siehst jeweils die Märkte und Angebote, die in deiner Region gelten."}},
-    {"@type": "Question", "name": "Wie entsteht der Wochenplan?", "acceptedAnswer": {"@type": "Answer", "text": "Die KI wählt Gerichte, deren Zutaten diese Woche in deinen Märkten im Angebot sind. Sie richtet sich nach deinem Budget, der Zahl der Personen und deiner Ernährung, zum Beispiel vegetarisch oder vegan. Dazu bekommst du die Rezepte und eine Einkaufsliste mit Preisen."}},
-    {"@type": "Question", "name": "Brauche ich ein Konto?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Bundesland oder Postleitzahl reichen, damit Schlaukorb die richtigen Angebote zeigt."}},
-    {"@type": "Question", "name": "Was ist der Unterschied zu Prospekt-Apps wie kaufDA oder marktguru?", "acceptedAnswer": {"@type": "Answer", "text": "Prospekt-Apps zeigen dir die Prospekte vieler Händler zum Durchblättern. Schlaukorb macht aus den Angeboten deiner Märkte einen Plan: was du diese Woche kochst und was du dafür wo kaufst."}},
-    {"@type": "Question", "name": "Für welche Geräte gibt es Schlaukorb?", "acceptedAnswer": {"@type": "Answer", "text": "Für iPhone im App Store und für Android bei Google Play."}}
+    {"@type": "Question", "name": "Kostet Schlaukorb etwas?", "acceptedAnswer": {"@type": "Answer", "text": "Nein, die App ist kostenlos: alle Angebote, Prospekte, Preisvergleich, Suche, Favoriten und die geteilte Einkaufsliste. Dazu jede Woche ein Plan mit bis zu 3 Gerichten und 5 Rezept-Importe. Schlaukorb Plus kostet 7,49 € im Monat oder 39,99 € im Jahr und plant die ganze Woche. Plus kannst du 7 Tage kostenlos testen."}},
+    {"@type": "Question", "name": "Welche Supermärkte sind dabei?", "acceptedAnswer": {"@type": "Answer", "text": "15 Ketten: Lidl, Aldi Nord, Aldi Süd, REWE, Edeka, Kaufland, Penny, Netto, Netto Nord, Globus, HIT, Marktkauf, tegut, Combi und Famila, in allen 16 Bundesländern. Du siehst nur die Märkte, die es in deiner Region gibt, und die Angebote, die dort gelten."}},
+    {"@type": "Question", "name": "Woher kommen die Preise?", "acceptedAnswer": {"@type": "Answer", "text": "Aus den aktuellen Prospekten und Angebotsseiten der Supermärkte. Schlaukorb liest sie jede Woche neu ein, mit Preis, Streichpreis, Grundpreis pro Kilo oder Liter und dem Tag, ab dem das Angebot gilt. Stimmt etwas nicht, kannst du es in der App direkt melden."}},
+    {"@type": "Question", "name": "Brauche ich ein Konto?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Du gibst dein Bundesland oder deine Postleitzahl ein, und Schlaukorb zeigt die passenden Angebote. Kein Name, keine E-Mail, kein Passwort."}},
+    {"@type": "Question", "name": "Was passiert mit meinen Daten?", "acceptedAnswer": {"@type": "Answer", "text": "Schlaukorb kommt ohne Konto aus. Deine Postleitzahl wird nur genutzt, um die richtigen Angebote zu laden. Alles Weitere, etwa zur Nutzungsstatistik und zu Abos, steht in der Datenschutzerklärung auf schlaukorb.app/datenschutz."}},
+    {"@type": "Question", "name": "Was ist der Unterschied zu Prospekt-Apps wie kaufDA oder marktguru?", "acceptedAnswer": {"@type": "Answer", "text": "Prospekt-Apps zeigen dir die Prospekte vieler Händler zum Durchblättern. Schlaukorb macht aus den Angeboten deiner Märkte einen Plan: was du diese Woche kochst und was du dafür wo kaufst."}}
   ]}</script>
 </head>
 <body>
-  <main>
-    <div class="logo">🛒🦊</div>
-    <h1>Schlaukorb</h1>
-    <p class="tagline">Schlau sparen. Schlau kochen. Schlau planen.</p>
-    <p class="intro">Schlaukorb ist eine App für iPhone und Android. Sie zeigt dir jede Woche die Angebote von 15 Supermarkt-Ketten in deiner Region und macht daraus auf Wunsch einen günstigen Wochenplan mit Rezepten und Einkaufsliste.</p>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
-    <div class="features">
-      <span class="chip">🔥 Alle Wochenangebote</span>
-      <span class="chip">🍳 Günstige Rezepte</span>
-      <span class="chip">📝 Smarte Einkaufsliste</span>
-      <span class="chip">💚 Kostenlos starten</span>
-    </div>
-
-    <div class="badges">
-      <a class="badge" href="https://play.google.com/store/apps/details?id=com.gert31.korbly">
-        <span class="icon">▶</span>
-        <span><span class="small">JETZT BEI</span><span class="big">Google Play</span></span>
+  <header class="top" id="top">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Schlaukorb Startseite">
+        <img src="/assets/img/logo-96.webp" alt="" width="36" height="36" />
+        Schlaukorb
       </a>
-      <a class="badge" href="https://apps.apple.com/de/app/id6763761390">
-        <span class="icon"></span>
-        <span><span class="small">LADEN IM</span><span class="big">App Store</span></span>
-      </a>
+      <nav class="nav" aria-label="Hauptmenü">
+        <a href="#angebote">Angebote</a>
+        <a href="#so-gehts">So geht’s</a>
+        <a href="#preise">Preise</a>
+        <a href="#fragen">Fragen</a>
+        <a href="/ratgeber/">Ratgeber</a>
+      </nav>
+      <a class="btn" href="#laden">App laden</a>
     </div>
+  </header>
 
-    <p class="stores">Lidl · REWE · Aldi Nord · Aldi Süd · Penny · Netto &amp; mehr — für alle 16 Bundesländer</p>
+  <main id="inhalt">
+    <!-- ── Hero ── -->
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="kicker">Schlau sparen. Schlau kochen. Schlau planen.</span>
+          <h1>Aus dem Prospekt auf den <span class="u">Teller.</span></h1>
+          <p class="lead">Schlaukorb liest jede Woche die Angebote von 15 Supermarkt-Ketten und plant daraus Gerichte, die in dein Budget passen. Mit Rezept, Einkaufsliste und dem Markt, in dem es diese Woche am günstigsten ist.</p>
+          <div class="stores-btns">
+            <a class="store-btn" href="https://apps.apple.com/de/app/id6763761390">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.62c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.32-3.5zM14.2 6.16c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.67-.92 2.66.97.08 1.96-.49 2.56-1.21z"/></svg>
+              <span><small>Laden im</small><strong>App Store</strong></span>
+            </a>
+            <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.gert31.korbly">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.2 13.4 12l-9.8 9.8c-.36-.2-.6-.6-.6-1.07V3.27c0-.47.24-.87.6-1.07z"/><path fill="#FBBC04" d="m16.7 15.3-3.3-3.3 3.3-3.3 3.72 2.13c.75.43.75 1.91 0 2.34L16.7 15.3z"/><path fill="#4285F4" d="M16.7 15.3 13.4 12l-9.8 9.8c.3.17.68.18 1.03-.02L16.7 15.3z"/><path fill="#EA4335" d="M16.7 8.7 4.63.22C4.28.02 3.9.03 3.6.2L13.4 12l3.3-3.3z"/></svg>
+              <span><small>Jetzt bei</small><strong>Google Play</strong></span>
+            </a>
+          </div>
+          <p class="hero-note">Kostenlos für iPhone und Android. Ohne Konto.</p>
+          <p class="hero-links">
+            <a href="/ratgeber/">Spar-Ratgeber: schlau einkaufen &amp; günstig kochen →</a>
+            <a href="/ratgeber/beste-apps-supermarkt-angebote-sparen/">Welche App spart beim Einkaufen? Der Vergleich →</a>
+          </p>
+        </div>
 
-    <p class="ratgeber-link"><a href="/ratgeber/">📖 Spar-Ratgeber: schlau einkaufen &amp; günstig kochen →</a></p>
-    <p class="ratgeber-link"><a href="/ratgeber/beste-apps-supermarkt-angebote-sparen/">Welche App spart beim Einkaufen? Der Vergleich →</a></p>
+        <div class="hero-visual">
+          <div class="phone">
+            <img src="/assets/img/screen-wochenplan-720.webp"
+                 srcset="/assets/img/screen-wochenplan-360.webp 360w, /assets/img/screen-wochenplan-720.webp 720w"
+                 sizes="(max-width: 480px) 232px, 280px" width="720" height="1561" fetchpriority="high"
+                 alt="Wochenplan in der Schlaukorb-App: KW 48, 4 Mahlzeiten für 1 Person, 18,64 Euro, darunter Käse-Gemüse-Omelette mit Bratkartoffeln für 9,75 Euro" />
+          </div>
+          <div class="sticker" aria-hidden="true"><b>18,64&nbsp;€</b><span>4 Gerichte</span></div>
+          <div class="receipt" role="img" aria-label="Kassenzettel zum Plan: 4 Gerichte für 1 Person, 18,64 Euro, Budget 40 Euro, 21,36 Euro unter Budget">
+            <div class="r-title">WOCHENPLAN · KW 48</div>
+            <div class="row"><span>4 Gerichte, 1 Pers.</span></div>
+            <hr />
+            <div class="row"><span>Budget</span><span>40,00</span></div>
+            <div class="row sum"><span>Plan</span><span>18,64</span></div>
+            <hr />
+            <div class="row good"><span>unter Budget</span><span>21,36</span></div>
+            <div class="fine">Echter Plan aus der App</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Diese Woche im Angebot (tools/build_week.py füllt die Liste) ── -->
+    <section class="flyer" id="angebote" aria-labelledby="angebote-h">
+      <div class="wrap">
+        <div class="flyer-band" data-valid-to="2026-11-28">
+          <div class="flyer-head">
+            <div>
+              <span class="kw-label">KW 48 · 23.11. – 28.11.</span>
+              <h2 id="angebote-h">Diese Woche im Angebot</h2>
+            </div>
+            <p class="lead" style="max-width:38ch;font-size:16px">Eine kleine Auswahl. In der App siehst du alle Angebote deiner Märkte, sortiert nach Preis pro Kilo.</p>
+          </div>
+          <ul class="deals" id="deals">
+<!--DEALS:START-->
+<li class="deal"><span class="deal-chain">Kaufland</span><span class="deal-pct">−57%</span><span class="deal-img"><img src="assets/deals/3734250.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></span><span class="deal-name">WEIHENSTEPHAN Butter oder Die Streichzarte</span><span class="deal-detail">je 250-g-Packg. (1 kg = 5.16)</span><span class="deal-price"><s aria-label="vorher 2,99 Euro">2,99</s><b>1,29&nbsp;€</b></span></li>
+<li class="deal"><span class="deal-chain">Kaufland</span><span class="deal-pct">−54%</span><span class="deal-img"><img src="assets/deals/3734235.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></span><span class="deal-name">EHRMANN Almighurt</span><span class="deal-detail">Fruchtjoghurt, 3,8 %, versch. Sorten, 9,7 % Fe…</span><span class="deal-price"><s aria-label="vorher 2,39 Euro">2,39</s><b>1,11&nbsp;€</b></span></li>
+<li class="deal"><span class="deal-chain">Aldi Süd</span><span class="deal-pct">−44%</span><span class="deal-img"><img src="assets/deals/3688111.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></span><span class="deal-name">GOURMET FINEST CUISINE Gebackene Entenbrust</span><span class="deal-detail">80-g-Packung</span><span class="deal-price"><s aria-label="vorher 1,99 Euro">1,99</s><b>1,11&nbsp;€</b></span></li>
+<li class="deal"><span class="deal-chain">Netto</span><span class="deal-pct">−44%</span><span class="deal-img"><img src="assets/deals/3751709.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></span><span class="deal-name">Coppenrath &amp; Wiese Cafeteria Kuchenschnitten</span><span class="deal-detail">tiefgekühlt, versch. Sorten, 530 g – 630 g (5.…</span><span class="deal-price"><s aria-label="vorher 5,99 Euro">5,99</s><b>3,33&nbsp;€</b></span></li>
+<li class="deal"><span class="deal-chain">Globus</span><span class="deal-pct">−42%</span><span class="deal-img"><img src="assets/deals/3883774.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></span><span class="deal-name">Pfanni Kartoffelpüree</span><span class="deal-detail">Verschiedene Sorten je 147 g (1 kg = 10,14)</span><span class="deal-price"><s aria-label="vorher 2,59 Euro">2,59</s><b>1,49&nbsp;€</b></span></li>
+<li class="deal"><span class="deal-chain">Penny</span><span class="deal-pct">−40%</span><span class="deal-img"><img src="assets/deals/3758952.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></span><span class="deal-name">BIFI Salami Original</span><span class="deal-detail">je 6 x 20 g</span><span class="deal-price"><s aria-label="vorher 2,99 Euro">2,99</s><b>1,79&nbsp;€</b></span></li>
+<li class="deal"><span class="deal-chain">Penny</span><span class="deal-pct">−40%</span><span class="deal-img"><img src="assets/deals/3759069.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></span><span class="deal-name">7 DAYS Mini-Croissants</span><span class="deal-detail">je 185 g</span><span class="deal-price"><s aria-label="vorher 2,99 Euro">2,99</s><b>1,79&nbsp;€</b></span></li>
+<li class="deal"><span class="deal-chain">Netto</span><span class="deal-pct">−40%</span><span class="deal-img"><img src="assets/deals/3751470.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></span><span class="deal-name">Frosta Gemüsepfanne</span><span class="deal-detail">tiefgekühlt, versch. Sorten, 480 g (4.63 / kg)</span><span class="deal-price"><s aria-label="vorher 3,69 Euro">3,69</s><b>2,22&nbsp;€</b></span></li>
+<!--DEALS:END-->
+          </ul>
+          <p class="flyer-foot">Echte Angebote aus den Prospekten, Beispiel Nordrhein-Westfalen. Was bei dir gilt, zeigt die App für deine Postleitzahl.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Vom Angebot zum Abendessen ── -->
+    <section class="section" id="so-gehts" aria-labelledby="so-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">So geht’s</span>
+          <h2 id="so-h">Vom Angebot zum Abendessen.</h2>
+          <p class="lead">Erst kommt der Prospekt, dann das Rezept. Nicht umgekehrt. So kochst du, was gerade günstig ist.</p>
+        </div>
+        <ol class="chain-steps">
+          <li>
+            <div class="phone sm"><img src="/assets/img/screen-angebote-360.webp" srcset="/assets/img/screen-angebote-360.webp 360w, /assets/img/screen-angebote-720.webp 720w" sizes="220px" width="360" height="780" loading="lazy" decoding="async" alt="Angebote-Seite der App: 3.001 Angebote diese Woche in KW 48, darunter Milka Weihnachtsmann für 1,11 Euro und Weihenstephan Butter für 1,29 Euro" /></div>
+            <h3>Deine Märkte wählen</h3>
+            <p>Postleitzahl eingeben, Supermärkte antippen. Schlaukorb zeigt dir alle Angebote, die dort diese Woche gelten.</p>
+          </li>
+          <li>
+            <div class="phone sm"><img src="/assets/img/screen-rezept-360.webp" srcset="/assets/img/screen-rezept-360.webp 360w, /assets/img/screen-rezept-720.webp 720w" sizes="220px" width="360" height="780" loading="lazy" decoding="async" alt="Rezept Frikadellen mit Kartoffelpüree für 4 Personen, 3,50 Euro pro Portion, 7 von 7 Zutaten diese Woche im Angebot" /></div>
+            <h3>Plan aus den Angeboten</h3>
+            <p>Die KI baut Gerichte aus dem, was im Angebot ist. Passend zu Budget, Personenzahl und Ernährung.</p>
+            <span class="proof">Hier: 7 von 7 Zutaten im Angebot</span>
+          </li>
+          <li>
+            <div class="phone sm"><img src="/assets/img/screen-liste-360.webp" srcset="/assets/img/screen-liste-360.webp 360w, /assets/img/screen-liste-720.webp 720w" sizes="220px" width="360" height="780" loading="lazy" decoding="async" alt="Einkaufsliste nach Markt sortiert: 27 Artikel in 8 Märkten, 54,44 Euro, Aldi Süd 5,04 Euro, Globus 3,56 Euro" /></div>
+            <h3>Einkaufen nach Markt</h3>
+            <p>Die Liste ist nach Supermarkt sortiert, mit Preis für jede Zutat. Du weißt, was du wo kaufst.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ── Ketten ── -->
+    <section class="section chains-sec" aria-labelledby="ketten-h">
+      <div class="wrap chains-grid">
+        <div>
+          <span class="kicker">Die Märkte</span>
+          <h2 id="ketten-h">15 Ketten. Ganz Deutschland.</h2>
+          <p class="lead" style="margin-top:14px">Vom Discounter bis zum Vollsortimenter. Du siehst nur die Märkte, die es bei dir gibt, und nur die Angebote, die dort gelten.</p>
+          <div class="facts">
+            <div class="fact"><b>15</b><span>Supermarkt-Ketten</span></div>
+            <div class="fact"><b>16</b><span>Bundesländer</span></div>
+            <div class="fact"><b>1×</b><span>pro Woche neu</span></div>
+          </div>
+        </div>
+        <ul class="chain-list" aria-label="Alle Supermarkt-Ketten in Schlaukorb">
+          <li>Lidl</li><li>Aldi Nord</li><li>Aldi Süd</li><li>REWE</li><li>Edeka</li>
+          <li>Kaufland</li><li>Penny</li><li>Netto</li><li>Netto Nord</li><li>Globus</li>
+          <li>HIT</li><li>Marktkauf</li><li>tegut</li><li>Combi</li><li>Famila</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── Was die App sonst noch kann ── -->
+    <section class="section" aria-labelledby="mehr-h">
+      <div class="wrap">
+        <div class="section-head" style="margin-bottom:8px">
+          <span class="kicker">Mehr als ein Prospekt</span>
+          <h2 id="mehr-h">Die Details, auf die es beim Einkauf ankommt.</h2>
+        </div>
+
+        <div class="spot">
+          <div class="spot-media">
+            <div class="phone sm"><img src="/assets/img/screen-preisvergleich-360.webp" srcset="/assets/img/screen-preisvergleich-360.webp 360w, /assets/img/screen-preisvergleich-720.webp 720w" sizes="220px" width="360" height="780" loading="lazy" decoding="async" alt="Produktseite Norwegisches Lachsfilet bei Netto für 1,49 Euro pro 100 Gramm, darunter der Vergleich: Penny 9,97 Euro pro Kilo, Aldi Nord 13,32, Netto 14,90, Marktkauf 17,96" /></div>
+          </div>
+          <div>
+            <span class="kicker">Preisvergleich</span>
+            <h3>Ein Produkt, alle Märkte. Pro Kilo verglichen.</h3>
+            <p>Der größte Rabatt ist nicht immer der beste Preis. Schlaukorb rechnet auf Kilo oder Liter um und zeigt, wo ein Produkt diese Woche wirklich am günstigsten ist.</p>
+            <ul class="compare" aria-label="Beispiel Lachs, Preis pro Kilo in KW 48">
+              <li><span>Penny</span><span class="bar"><i style="width:56%"></i></span><b>9,97 €</b></li>
+              <li><span>Aldi Nord</span><span class="bar"><i style="width:74%"></i></span><b>13,32 €</b></li>
+              <li><span>Netto</span><span class="bar"><i style="width:83%"></i></span><b>14,90 €</b></li>
+              <li><span>Marktkauf</span><span class="bar"><i style="width:100%"></i></span><b>17,96 €</b></li>
+            </ul>
+            <p class="compare-note">Lachs pro Kilo, Angebote aus KW 48, wie in der App.</p>
+          </div>
+        </div>
+
+        <div class="spot flip">
+          <div class="spot-media" style="flex-direction:column;align-items:center">
+            <ul class="hf-list" aria-label="Fleisch-Angebote dieser Woche mit Haltungsform">
+<!--HF:START-->
+<li class="hf-item"><span class="deal-img"><img src="assets/deals/3734510.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></span><span class="hf-text"><span class="deal-chain">Kaufland</span><span class="deal-name">K-CLASSIC Leberwurst</span><span class="deal-price"><b>0,79&nbsp;€</b></span></span><span class="hf-badge hf-2" aria-label="Haltungsform 2: StallPlus"><span class="hf-num">2</span><span class="hf-label">StallPlus</span></span></li>
+<li class="hf-item"><span class="deal-img"><img src="assets/deals/3688105.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></span><span class="hf-text"><span class="deal-chain">Aldi Süd</span><span class="deal-name">MEINE METZGEREI Nackensteak</span><span class="deal-price"><b>3,79&nbsp;€</b></span></span><span class="hf-badge hf-3" aria-label="Haltungsform 3: Frischluftstall"><span class="hf-num">3</span><span class="hf-label">Frischluftstall</span></span></li>
+<li class="hf-item"><span class="deal-img"><img src="assets/deals/3862324.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></span><span class="hf-text"><span class="deal-chain">Aldi Nord</span><span class="deal-name">BIO Tee- / Leberwurst XXL</span><span class="deal-price"><b>1,69&nbsp;€</b></span></span><span class="hf-badge hf-5" aria-label="Haltungsform 5: Bio"><span class="hf-num">5</span><span class="hf-label">Bio</span></span></li>
+<!--HF:END-->
+            </ul>
+            <p class="hf-caption">Echte Angebote dieser Woche mit der Haltungsform aus dem Prospekt.</p>
+          </div>
+          <div>
+            <span class="kicker">Haltungsform</span>
+            <h3>Du siehst, wie das Tier gehalten wurde.</h3>
+            <p>Bei Fleisch zeigt Schlaukorb die Haltungsform von 1 bis 5, wenn der Supermarkt sie angibt. Mit dem Filter blendest du aus, was du nicht kaufen willst.</p>
+          </div>
+        </div>
+
+        <div class="spot">
+          <div class="spot-media">
+            <div class="phone sm"><img src="/assets/img/screen-ernaehrung-360.webp" srcset="/assets/img/screen-ernaehrung-360.webp 360w, /assets/img/screen-ernaehrung-720.webp 720w" sizes="220px" width="360" height="780" loading="lazy" decoding="async" alt="Einstellungen für den Wochenplan: Ernährung mit Schnell, Kalorienarm und Vegetarisch ausgewählt, dazu Vegan, Glutenfrei, Laktosefrei, Nussfrei und weitere; darunter der Vorrat mit Reis und Öl" /></div>
+          </div>
+          <div>
+            <span class="kicker">Ernährung &amp; Budget</span>
+            <h3>Dein Plan hält sich an deine Regeln.</h3>
+            <p>Gib dein Wochenbudget ein und wie du isst: vegetarisch, vegan, ohne Gluten, ohne Laktose, ohne Nüsse und mehr. Was du ausschließt, kommt nicht in den Plan. Und was du schon zu Hause hast, kaufst du nicht doppelt.</p>
+            <p>Bei einer Allergie lies trotzdem immer die Zutatenliste auf der Packung.</p>
+            <div class="tags" aria-label="Auswahl der Ernährungs-Optionen"><span>Vegetarisch</span><span>Vegan</span><span>Glutenfrei</span><span>Laktosefrei</span><span>Nussfrei</span><span>High Protein</span><span>Low Carb</span></div>
+          </div>
+        </div>
+
+        <div class="duo">
+          <div class="duo-card">
+            <div>
+              <span class="kicker">Rezept-Import</span>
+              <h3>Rezept aus TikTok oder Instagram? Rein damit.</h3>
+              <p>Link einfügen, Schlaukorb holt die Zutaten raus und zeigt dir, welche davon gerade im Angebot sind.</p>
+            </div>
+            <div class="phone xs"><img src="/assets/img/screen-rezepte-import-360.webp" width="360" height="780" loading="lazy" decoding="async" alt="Rezepte-Seite mit den Knöpfen Import und TikTok-Import, darunter die günstigsten Rezepte pro Portion" /></div>
+          </div>
+          <div class="duo-card text-only">
+            <div>
+              <span class="kicker">Gemeinsame Liste</span>
+              <h3>Eine Liste für euch beide.</h3>
+              <p>Teile deine Einkaufsliste mit deinem Partner oder deiner Mitbewohnerin. Was einer abhakt, ist beim anderen auch abgehakt. Kostenlos.</p>
+              <div class="share-demo" aria-hidden="true">
+                <div class="done"><i></i><span>Hackfleisch gemischt</span><em>Aldi Süd</em></div>
+                <div class="done"><i></i><span>Zwiebeln</span><em>Netto</em></div>
+                <div><i></i><span>Brötchen</span><em>Kaufland</em></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Preise ── -->
+    <section class="section pricing" id="preise" aria-labelledby="preise-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Preise</span>
+          <h2 id="preise-h">Sparen kostet nichts.</h2>
+          <p class="lead">Alle Angebote und die Einkaufsliste sind kostenlos. Plus brauchst du nur, wenn du die ganze Woche planen willst.</p>
+        </div>
+        <div class="bons">
+          <div class="bon">
+            <h3>Kostenlos</h3>
+            <div class="price">0&nbsp;€</div>
+            <div class="alt">für immer</div>
+            <hr />
+            <ul>
+              <li>Alle Angebote und Prospekte</li>
+              <li>Preisvergleich pro Kilo</li>
+              <li>Suche und Favoriten</li>
+              <li>Einkaufsliste, auch geteilt</li>
+              <li>1 Plan pro Woche mit bis zu 3 Gerichten</li>
+              <li>5 Rezept-Importe pro Woche</li>
+            </ul>
+          </div>
+          <div class="bon plus">
+            <h3>Schlaukorb Plus</h3>
+            <div class="price">7,49&nbsp;€ <small>im Monat</small></div>
+            <div class="alt">oder 39,99&nbsp;€ im Jahr</div>
+            <hr />
+            <ul>
+              <li>Die ganze Woche statt 3 Gerichte</li>
+              <li>Gerichte tauschen ohne Wochen-Grenze</li>
+              <li>Rezepte importieren ohne Wochen-Grenze</li>
+              <li>Preis-Alarm und voller Preisverlauf</li>
+            </ul>
+            <span class="trial">7 Tage gratis testen</span>
+            <p class="fine">Fair-Use: pro Tag bis zu 10 Pläne, 20 Tausche, 20 Blitz-Rezepte und 20 Importe. Kündbar im App Store oder bei Google Play.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FAQ ── -->
+    <section class="section" id="fragen" aria-labelledby="fragen-h">
+      <div class="wrap faq-grid">
+        <div>
+          <span class="kicker">Fragen</span>
+          <h2 id="fragen-h">Gut zu wissen.</h2>
+          <p class="lead" style="margin-top:14px">Noch was offen? Schreib uns an <a href="mailto:hallo@schlaukorb.app">hallo@schlaukorb.app</a>.</p>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>Kostet Schlaukorb etwas?</summary>
+            <p>Nein, die App ist kostenlos: alle Angebote, Prospekte, Preisvergleich, Suche, Favoriten und die geteilte Einkaufsliste. Dazu jede Woche ein Plan mit bis zu 3 Gerichten und 5 Rezept-Importe.</p>
+            <p>Schlaukorb Plus kostet 7,49&nbsp;€ im Monat oder 39,99&nbsp;€ im Jahr und plant die ganze Woche. Plus kannst du 7 Tage kostenlos testen.</p>
+          </details>
+          <details>
+            <summary>Welche Supermärkte sind dabei?</summary>
+            <p>15 Ketten: Lidl, Aldi Nord, Aldi Süd, REWE, Edeka, Kaufland, Penny, Netto, Netto Nord, Globus, HIT, Marktkauf, tegut, Combi und Famila, in allen 16 Bundesländern. Du siehst nur die Märkte, die es in deiner Region gibt, und die Angebote, die dort gelten.</p>
+          </details>
+          <details>
+            <summary>Woher kommen die Preise?</summary>
+            <p>Aus den aktuellen Prospekten und Angebotsseiten der Supermärkte. Schlaukorb liest sie jede Woche neu ein, mit Preis, Streichpreis, Grundpreis pro Kilo oder Liter und dem Tag, ab dem das Angebot gilt. Stimmt etwas nicht, kannst du es in der App direkt melden.</p>
+          </details>
+          <details>
+            <summary>Brauche ich ein Konto?</summary>
+            <p>Nein. Du gibst dein Bundesland oder deine Postleitzahl ein, und Schlaukorb zeigt die passenden Angebote. Kein Name, keine E-Mail, kein Passwort.</p>
+          </details>
+          <details>
+            <summary>Was passiert mit meinen Daten?</summary>
+            <p>Schlaukorb kommt ohne Konto aus. Deine Postleitzahl wird nur genutzt, um die richtigen Angebote zu laden. Alles Weitere, etwa zur Nutzungsstatistik und zu Abos, steht in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
+          </details>
+          <details>
+            <summary>Was ist der Unterschied zu Prospekt-Apps wie kaufDA oder marktguru?</summary>
+            <p>Prospekt-Apps zeigen dir die Prospekte vieler Händler zum Durchblättern. Schlaukorb macht aus den Angeboten deiner Märkte einen Plan: was du diese Woche kochst und was du dafür wo kaufst. Mehr dazu im <a href="/ratgeber/beste-apps-supermarkt-angebote-sparen/">Vergleich der Spar-Apps</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Schluss ── -->
+    <section class="final" id="laden" aria-labelledby="laden-h">
+      <div class="wrap">
+        <div class="final-box">
+          <div>
+            <h2 id="laden-h">Schau rein, was bei dir diese Woche im Angebot ist.</h2>
+            <p>Kostenlos laden, Postleitzahl eingeben, fertig. Ohne Konto.</p>
+            <div class="stores-btns">
+              <a class="store-btn" href="https://apps.apple.com/de/app/id6763761390">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.62c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.32-3.5zM14.2 6.16c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.67-.92 2.66.97.08 1.96-.49 2.56-1.21z"/></svg>
+                <span><small>Laden im</small><strong>App Store</strong></span>
+              </a>
+              <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.gert31.korbly">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.2 13.4 12l-9.8 9.8c-.36-.2-.6-.6-.6-1.07V3.27c0-.47.24-.87.6-1.07z"/><path fill="#FBBC04" d="m16.7 15.3-3.3-3.3 3.3-3.3 3.72 2.13c.75.43.75 1.91 0 2.34L16.7 15.3z"/><path fill="#4285F4" d="M16.7 15.3 13.4 12l-9.8 9.8c.3.17.68.18 1.03-.02L16.7 15.3z"/><path fill="#EA4335" d="M16.7 8.7 4.63.22C4.28.02 3.9.03 3.6.2L13.4 12l3.3-3.3z"/></svg>
+                <span><small>Jetzt bei</small><strong>Google Play</strong></span>
+              </a>
+            </div>
+          </div>
+          <div class="phone sm final-phone"><img src="/assets/img/screen-angebote-360.webp" srcset="/assets/img/screen-angebote-360.webp 360w, /assets/img/screen-angebote-720.webp 720w" sizes="220px" width="360" height="780" loading="lazy" decoding="async" alt="Startseite der App mit den Angeboten der Woche" /></div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <section class="content">
-    <div class="wrap">
-      <h2>So funktioniert Schlaukorb</h2>
-      <ol class="steps">
-        <li><strong>Region und Märkte wählen.</strong> Gib dein Bundesland oder deine Postleitzahl ein und wähle die Supermärkte, in denen du einkaufst. Ein Konto brauchst du nicht.</li>
-        <li><strong>Angebote sehen oder planen lassen.</strong> Schlaukorb sortiert die Angebote der Woche nach Warengruppe und Preis pro Kilo. Auf Wunsch baut die KI daraus einen Wochenplan, passend zu deinem Budget, der Zahl der Personen und deiner Ernährung.</li>
-        <li><strong>Mit der Liste einkaufen.</strong> Die Einkaufsliste zeigt dir, was du in welchem Markt kaufst und was es kostet.</li>
-      </ol>
-
-      <h2>Diese Supermärkte sind dabei</h2>
-      <ul class="chains">
-        <li>Lidl</li><li>Aldi Nord</li><li>Aldi Süd</li><li>REWE</li><li>Edeka</li>
-        <li>Kaufland</li><li>Penny</li><li>Netto</li><li>Globus</li><li>HIT</li>
-        <li>Marktkauf</li><li>Netto Nord</li><li>tegut</li><li>Combi</li><li>Famila</li>
-      </ul>
-      <p>Du siehst nur die Märkte, die es in deiner Region gibt, und nur die Angebote, die dort gelten. Schlaukorb liest die Angebote jede Woche neu aus den aktuellen Prospekten ein.</p>
-
-      <h2>Kostenlos oder mit Plus</h2>
-      <div class="plans">
-        <div class="plan">
-          <h3>Kostenlos</h3>
-          <p class="price">0 €</p>
-          <ul>
-            <li>Alle Angebote der Woche</li>
-            <li>Suche und Favoriten</li>
-            <li>Einkaufsliste</li>
-            <li>1 Wochenplan pro Woche</li>
-          </ul>
-        </div>
-        <div class="plan plus">
-          <h3>Schlaukorb Plus</h3>
-          <p class="price">7,49 € im Monat oder 39,99 € im Jahr</p>
-          <ul>
-            <li>Unbegrenzt viele Wochenpläne</li>
-            <li>Preisalarme</li>
-            <li>Voller Preisverlauf</li>
-          </ul>
-          <p class="note">7 Tage kostenlos testen</p>
-        </div>
-      </div>
-
-      <h2>Häufige Fragen</h2>
-      <h3>Ist Schlaukorb kostenlos?</h3>
-      <p>Ja. Die Angebote, die Suche, Favoriten, die Einkaufsliste und ein Wochenplan pro Woche sind kostenlos. Schlaukorb Plus kostet 7,49 € im Monat oder 39,99 € im Jahr. Plus bringt unbegrenzt viele Wochenpläne, Preisalarme und den vollen Preisverlauf und lässt sich 7 Tage kostenlos testen.</p>
-      <h3>Welche Supermärkte sind in Schlaukorb?</h3>
-      <p>15 Ketten: Lidl, Aldi Nord, Aldi Süd, REWE, Edeka, Kaufland, Penny, Netto, Globus, HIT, Marktkauf, Netto Nord, tegut, Combi und Famila. Du siehst jeweils die Märkte und Angebote, die in deiner Region gelten.</p>
-      <h3>Wie entsteht der Wochenplan?</h3>
-      <p>Die KI wählt Gerichte, deren Zutaten diese Woche in deinen Märkten im Angebot sind. Sie richtet sich nach deinem Budget, der Zahl der Personen und deiner Ernährung, zum Beispiel vegetarisch oder vegan. Dazu bekommst du die Rezepte und eine Einkaufsliste mit Preisen.</p>
-      <h3>Brauche ich ein Konto?</h3>
-      <p>Nein. Bundesland oder Postleitzahl reichen, damit Schlaukorb die richtigen Angebote zeigt.</p>
-      <h3>Was ist der Unterschied zu Prospekt-Apps wie kaufDA oder marktguru?</h3>
-      <p>Prospekt-Apps zeigen dir die Prospekte vieler Händler zum Durchblättern. Schlaukorb macht aus den Angeboten deiner Märkte einen Plan: was du diese Woche kochst und was du dafür wo kaufst. Mehr dazu im <a href="/ratgeber/beste-apps-supermarkt-angebote-sparen/">Vergleich der Spar-Apps</a>.</p>
-      <h3>Für welche Geräte gibt es Schlaukorb?</h3>
-      <p>Für iPhone im App Store und für Android bei Google Play.</p>
-
-      <p class="more">Tipps mit echten Preisen findest du im <a href="/ratgeber/">Schlaukorb-Ratgeber</a>, zum Beispiel <a href="/ratgeber/wochenplan-erstellen-budget/">Wochenplan mit Budget erstellen</a> oder <a href="/ratgeber/beim-wocheneinkauf-sparen/">beim Wocheneinkauf sparen</a>.</p>
-
-      <div class="cta-bottom">
-        <p>Jetzt kostenlos laden</p>
-        <div class="badges">
-          <a class="badge" href="https://play.google.com/store/apps/details?id=com.gert31.korbly">
-            <span class="icon">▶</span>
-            <span><span class="small">JETZT BEI</span><span class="big">Google Play</span></span>
-          </a>
-          <a class="badge" href="https://apps.apple.com/de/app/id6763761390">
-            <span class="icon"></span>
-            <span><span class="small">LADEN IM</span><span class="big">App Store</span></span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <footer>
-    <a href="/ratgeber/">Ratgeber</a>
-    <a href="/impressum/">Impressum</a>
-    <a href="/datenschutz/">Datenschutz</a>
-    <a href="/nutzungsbedingungen/">Nutzungsbedingungen</a>
-    <a href="https://www.youtube.com/@Schlaukorb">YouTube</a>
-    <a href="https://www.tiktok.com/@schlaukorb">TikTok</a>
-    <a href="mailto:hallo@schlaukorb.app">hallo@schlaukorb.app</a>
-    <div style="margin-top:8px; opacity:0.7;">© 2026 Schlaukorb</div>
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Schlaukorb Startseite"><img src="/assets/img/logo-96.webp" alt="" width="36" height="36" loading="lazy" />Schlaukorb</a>
+      <nav aria-label="Fußzeile">
+        <a href="/ratgeber/">Ratgeber</a>
+        <a href="/impressum/">Impressum</a>
+        <a href="/datenschutz/">Datenschutz</a>
+        <a href="/nutzungsbedingungen/">Nutzungsbedingungen</a>
+        <a href="https://www.youtube.com/@Schlaukorb">YouTube</a>
+        <a href="https://www.tiktok.com/@schlaukorb">TikTok</a>
+        <a href="mailto:hallo@schlaukorb.app">hallo@schlaukorb.app</a>
+      </nav>
+      <span class="copy">© 2026 Schlaukorb</span>
+    </div>
   </footer>
+
+  <script>
+  (function () {
+    // Kopfzeile bekommt beim Scrollen eine feine Linie.
+    var top = document.getElementById('top');
+    var onScroll = function () { top.classList.toggle('scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    // Angebots-Streifen: die Liste wird beim Bauen (tools/build_week.py) fest eingetragen.
+    // Ist dieser Stand abgelaufen, holt die Seite die aktuellen Angebote live aus der
+    // Schlaukorb-API. Klappt das nicht, verschwindet der Abschnitt statt alter Preise.
+    var band = document.querySelector('.flyer-band');
+    var list = document.getElementById('deals');
+    if (!band || !list) return;
+    var section = document.getElementById('angebote');
+    var today = new Date().toISOString().slice(0, 10);
+    var validTo = band.getAttribute('data-valid-to') || '';
+    if (list.children.length >= 4 && validTo >= today) return;
+
+    var API = 'https://korbly-production.up.railway.app';
+    var REGION = 'Nordrhein-Westfalen';
+    var CHAINS = ['Kaufland', 'Aldi Süd', 'Penny', 'Aldi Nord'];
+    var NON_FOOD = /haushalt|elektronik|hygiene|pflege|drogerie|tier|sonstig|garten|kleidung|spielzeug|freizeit|wein|bier|spirituos|alkohol|baumarkt|textil|reinigung/i;
+    var WEIGHED = /(^|[^a-z])ca\.|je\s*kg|pro\s*kg|je\s*100\s*g|per\s*kg/i;
+    var hide = function () { section.hidden = true; };
+    var eur = function (x) { return x.toFixed(2).replace('.', ','); };
+    var esc = function (s) { var d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; };
+    var ctrl = 'AbortController' in window ? new AbortController() : null;
+    if (ctrl) setTimeout(function () { ctrl.abort(); }, 8000);
+    var get = function (path) {
+      return fetch(API + path, ctrl ? { signal: ctrl.signal } : {}).then(function (r) { if (!r.ok) throw r; return r.json(); });
+    };
+    Promise.all([get('/weekly-highlight')].concat(CHAINS.map(function (c) {
+      return get('/products?store=' + encodeURIComponent(c) + '&region=' + encodeURIComponent(REGION) + '&sort=discount&limit=120');
+    }))).then(function (res) {
+      var wh = res[0], picks = [];
+      res.slice(1).forEach(function (rows) {
+        var n = 0;
+        rows.forEach(function (o) {
+          if (n >= 2 || !o.image_url || !o.original_price || !(o.original_price > o.price && o.price > 0 && o.price < 10)) return;
+          if (o.requires_card || o.unit_label || WEIGHED.test(o.product_detail || '') || NON_FOOD.test(o.category || 'Sonstiges') || (o.valid_to && o.valid_to < today)) return;
+          var pct = Math.round((1 - o.price / o.original_price) * 100);
+          if (pct < 15 || pct > 70) return;
+          o.pct = pct; picks.push(o); n++;
+        });
+      });
+      if (picks.length < 4) return hide();
+      list.innerHTML = picks.slice(0, 8).map(function (o) {
+        var detail = (o.product_detail || '').split(/[;•·]/)[0].slice(0, 46);
+        return '<li class="deal"><span class="deal-chain">' + esc(o.store) + '</span><span class="deal-pct">−' + o.pct + '%</span>' +
+          '<span class="deal-img"><img src="' + esc(o.image_url) + '" alt="" width="160" height="160" loading="lazy" referrerpolicy="no-referrer"></span>' +
+          '<span class="deal-name">' + esc(o.product_name) + '</span><span class="deal-detail">' + esc(detail) + '</span>' +
+          '<span class="deal-price"><s>' + eur(o.original_price) + '</s><b>' + eur(o.price) + '&nbsp;€</b></span></li>';
+      }).join('');
+      var kw = band.querySelector('.kw-label');
+      if (kw && wh && wh.kw) kw.textContent = 'KW ' + wh.kw + ' · ' + wh.kw_range;
+    }).catch(hide);
+  })();
+  </script>
 </body>
 </html>
