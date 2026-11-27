@@ -105,9 +105,9 @@ def save_image(o: dict) -> str | None:
 
 
 def deal_li(o: dict) -> str:
-    return (f'<li class="deal"><img src="{o["img"]}" alt="" width="140" height="120" loading="lazy" decoding="async">'
+    return (f'<li class="deal"><img src="{o["img"]}" alt="" width="76" height="76" loading="lazy" decoding="async">'
             f'<span class="p">{eur(o["price"])}&nbsp;€</span><s>statt {eur(o["original_price"])}</s>'
-            f'<span class="n">{html.escape(o["product_name"])}</span><span class="m">{html.escape(o["store"])}</span></li>')
+            f'<span class="n">{html.escape(o["product_name"])}</span><span class="m">{html.escape(o["store"])} · statt {eur(o["original_price"])}</span></li>')
 
 
 def main() -> None:
