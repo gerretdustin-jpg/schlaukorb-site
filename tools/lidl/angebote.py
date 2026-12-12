@@ -207,8 +207,9 @@ def auswahl(gerichte, zuletzt, n=5, grenze=3.0):
         neu = sum(1 for z in g['zeilen'] if z['art'] == 'angebot' and z['key'] not in schon)
         s = g['anteil'] * 2 + min(neu, 4) * 0.3 - float(g['portion']) * 0.15
         return s - (1.5 if g['slug'] in zuletzt else 0)
-    kand = [g for g in gerichte if g['portion'] < Decimal(str(grenze)) and g['n_angebot'] >= 1 and (g['anteil'] >= 0.35 or g['n_angebot'] >= 2)]
-    for max_gruppe, max_nudeln in ((1, 2), (2, 2), (2, 3)):
+    alle = [g for g in gerichte if g['portion'] < Decimal(str(grenze)) and g['n_angebot'] >= 1]
+    gut = [g for g in alle if g['anteil'] >= 0.35 or g['n_angebot'] >= 2]
+    for kand, max_gruppe, max_nudeln in ((gut, 1, 2), (gut, 2, 2), (gut, 2, 3), (alle, 2, 3)):   # das letzte nur in dünnen Wochen
         wahl, schon = [], set()
         while len(wahl) < n:
             frei = [g for g in kand if g not in wahl and sum(w['gruppe'] == g['gruppe'] for w in wahl) < max_gruppe
