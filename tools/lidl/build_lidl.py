@@ -203,7 +203,7 @@ def pruefen(html, w):
     if rest:
         fehler.append('Platzhalter übrig: %s' % rest[:3])
     for g in w['wahl']:
-        if not 0.4 <= float(g['portion']) <= 3.0:
+        if not 0.4 <= float(g['portion']) < 3.0:
             fehler.append('%s kostet %s pro Portion' % (g['slug'], g['portion']))
         if sum(z['preis'] for z in g['zeilen'] if z['preis'] is not None) != g['summe']:
             fehler.append('%s: Zeilen ergeben nicht die Summe' % g['slug'])
