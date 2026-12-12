@@ -1,0 +1,25 @@
+{
+ "woche": "2026-12-14",
+ "quelle": "Regalpreise aus dem Lidl-Aktionsprospekt 14.12.-19.12.2026, am 12.12.2026 von Hand nachgelesen. Hähnchenkeulen fehlen, weil sie sich je nach Region unterscheiden.",
+ "angebote": [
+  {"product_name": "METZGERFRISCH Frische Hähnchen-Brustfilets", "product_detail": "Teilstücke. Je 2 kg; 1 kg = 8.25", "price": 16.49, "category": "Fleisch & Wurst"},
+  {"product_name": "METZGERFRISCH Frisches Rinder-Hackfleisch", "product_detail": "Je 1 kg", "price": 8.99, "category": "Fleisch & Wurst"},
+  {"product_name": "METZGERFRISCH Frische grobe Bratwurst", "product_detail": "Vom Schwein, roh, gewürzt. Je 1,2 kg; 1 kg = 4.16. Standardpackung: 400 g", "price": 4.99, "category": "Fleisch & Wurst"},
+  {"product_name": "DELUXE ASC White Tiger Garnelen", "product_detail": "Tiefgefroren. Je 800 g, Abtropfgewicht: 720 g; 1 kg = 13.88", "price": 9.99, "category": "Fisch & Meeresfrüchte"},
+  {"product_name": "DELUXE ASC Isländischer Räucherlachs", "product_detail": "Gekühlt. Je 100 g; 1 kg = 25.90", "price": 2.59, "category": "Fisch & Meeresfrüchte"},
+  {"product_name": "KERRYGOLD Original Irische Butter", "product_detail": "Je 250 g; 1 kg = 3.96", "price": 0.99, "original_price": 3.29, "card_price": 0.88, "category": "Milch & Käse"},
+  {"product_name": "MILBONA Mozzarella", "product_detail": "Gekühlt. Je 200 g, Abtropfgewicht: 125 g; 1 kg = 6.00", "price": 0.75, "original_price": 0.89, "category": "Milch & Käse"},
+  {"product_name": "MILBONA Cheddar", "product_detail": "Versch. Sorten. Gekühlt. Je 175/200 g; 1 kg = 9.09/7.95", "price": 1.59, "original_price": 2.19, "category": "Milch & Käse"},
+  {"product_name": "MILBONA Käse für den Ofen", "product_detail": "Versch. Sorten. Gekühlt. Je 180 g; 1 kg = 11.06", "price": 1.99, "original_price": 2.49, "category": "Milch & Käse"},
+  {"product_name": "MILBONA Gorgonzola DOP", "product_detail": "Versch. Sorten. Gekühlt. Je 200 g; 1 kg = 12.45", "price": 2.49, "original_price": 2.99, "category": "Milch & Käse"},
+  {"product_name": "MILBONA Parmigiano Reggiano", "product_detail": "Gehobelt. Gekühlt. Je 125 g; 1 kg = 22.32", "price": 2.79, "original_price": 3.39, "category": "Milch & Käse"},
+  {"product_name": "MILBONA Haltbare Schlagsahne", "product_detail": "Mind. 30 % Fett. Je 200 g; Normalpreis: 0.89; 1 kg = 4.45", "price": 0.89, "card_price": 0.59, "category": "Milch & Käse"},
+  {"product_name": "MILBONA Schmelzkäse", "product_detail": "Versch. Sorten. Je 200 g; Normalpreis: 1.49; 1 kg = 7.45", "price": 1.49, "card_price": 1.19, "category": "Milch & Käse"},
+  {"product_name": "MILBONA Weißkäse", "product_detail": "In Salzlake. Gekühlt. Je 1,5 kg, Abtropfgewicht: 1 kg. Normalpreis: 6.99", "price": 6.99, "card_price": 5.99, "category": "Milch & Käse"},
+  {"product_name": "Eisbergsalat", "product_detail": "Ursprung: Spanien, Klasse I. Je Stück", "price": 0.89, "category": "Obst & Gemüse"},
+  {"product_name": "Rote Spitzpaprika", "product_detail": "Ursprung: Ägypten/Türkei/Marokko, Klasse I. Je 500 g; 1 kg = 3.98", "price": 1.99, "card_price": 1.79, "category": "Obst & Gemüse"},
+  {"product_name": "Tomaten-Mix", "product_detail": "Ursprung: Spanien/Marokko, Klasse I. Je 500 g; 1 kg = 4.98", "price": 2.49, "original_price": 2.99, "card_price": 1.99, "category": "Obst & Gemüse"},
+  {"product_name": "BARILLA Pasta", "product_detail": "Je 1 kg", "price": 1.69, "original_price": 3.59, "card_price": 1.35, "category": "Nudeln, Reis & Frühstück"},
+  {"product_name": "BARILLA Pesto", "product_detail": "Je 190/195/200 g; 1 kg = 10.47/10.21/9.95", "price": 1.99, "original_price": 3.49, "category": "Konserven & Saucen"}
+ ]
+}

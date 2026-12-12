@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITEL}}</title>
+  <meta name="description" content="{{BESCHREIBUNG}}">
+  <link rel="canonical" href="{{URL}}">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#FBF6EA">
+  <meta name="color-scheme" content="light">
+  <meta name="apple-itunes-app" content="app-id=6763761390">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <meta property="og:site_name" content="Schlaukorb">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="{{TITEL}}">
+  <meta property="og:description" content="{{BESCHREIBUNG}}">
+  <meta property="og:url" content="{{URL}}">
+  <meta property="og:image" content="https://schlaukorb.app/assets/gerichte/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{{DATEN}}</script>
+  <style>
+    :root { --em: #10B981; --em-ink: #047857; --forest: #0A3A2B; --cream: #FBF6EA; --ink: #0C1F17; --soft: #4C5B54; --line: #E6DECB; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; font-size: 18px; line-height: 1.55; color: var(--ink); background: var(--cream); }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+    .w { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+    .top { display: flex; align-items: center; gap: 24px; padding-top: 20px; padding-bottom: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; }
+    .top nav { margin-left: auto; display: flex; gap: 24px; font-size: 16px; font-weight: 600; }
+    .top nav a { text-decoration: none; }
+    .top nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    h1, h2, h3 { font-weight: 800; letter-spacing: -.025em; line-height: 1.1; }
+    h1 { font-size: clamp(32px, 4.6vw, 52px); max-width: 17em; }
+    h2 { font-size: clamp(27px, 3.2vw, 38px); margin-bottom: 8px; }
+    .kopf { padding-top: 26px; }
+    .woche { color: var(--em-ink); font-weight: 700; margin-bottom: 10px; }
+    .intro { max-width: 41em; margin-top: 16px; font-size: 19px; }
+    .alt { max-width: 41em; margin-top: 16px; padding: 12px 16px; border-left: 4px solid #D3241C; background: #fff; }
+    .menue { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 30px; }
+    .menue a { display: grid; gap: 2px; text-decoration: none; line-height: 1.3; font-size: 16px; }
+    .menue a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+    .menue b small { font-size: 14px; font-weight: 400; color: var(--soft); }
+    .menue img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; margin-bottom: 8px; }
+    .teil { padding-top: 64px; }
+    .teil > p { color: var(--soft); max-width: 41em; }
+    table { width: 100%; max-width: 820px; border-collapse: collapse; margin-top: 18px; font-variant-numeric: tabular-nums; }
+    thead th { font-size: 14px; color: var(--soft); font-weight: 600; text-align: left; padding: 0 0 8px; }
+    th + th, td { text-align: right; white-space: nowrap; }
+    thead th + th { text-align: right; }
+    tbody th, td { border-top: 1px solid var(--line); padding: 11px 0; vertical-align: baseline; }
+    tbody th { font-weight: 600; text-align: left; padding-right: 14px; }
+    tbody th small { font-weight: 400; color: var(--soft); font-size: 15px; display: block; }
+    td { padding-left: 14px; }
+    td:nth-child(2) { font-weight: 700; }
+    td:nth-child(3) { color: var(--soft); font-size: 16px; }
+    .gericht { display: grid; grid-template: "bild was" auto "weg was" 1fr / minmax(0, 1fr) minmax(0, 1fr); gap: 22px 44px; align-items: start; padding-top: 40px; scroll-margin-top: 8px; }
+    .gericht img { grid-area: bild; }
+    .gericht .was { grid-area: was; }
+    .gericht ol { grid-area: weg; }
+    .gericht + .gericht { margin-top: 44px; border-top: 1px solid var(--line); }
+    .gericht img { border-radius: 20px; width: 100%; }
+    .gericht h3 { font-size: clamp(24px, 2.6vw, 31px); }
+    .preis { font-size: 23px; font-weight: 700; color: var(--em-ink); margin-top: 6px; }
+    .preis small { font-size: 17px; font-weight: 500; color: var(--soft); }
+    .fakten { color: var(--soft); font-size: 16px; margin-top: 2px; }
+    .zutaten { list-style: none; margin-top: 16px; font-size: 17px; }
+    .zutaten li { display: flex; justify-content: space-between; gap: 14px; padding: 5px 0; font-variant-numeric: tabular-nums; }
+    .zutaten li span:last-child { white-space: nowrap; }
+    .zutaten em { font-style: normal; font-size: 14px; font-weight: 600; color: var(--em-ink); white-space: nowrap; }
+    .zutaten .v { color: var(--soft); }
+    .zutaten .summe { border-top: 1px solid var(--line); margin-top: 5px; padding-top: 9px; font-weight: 700; }
+    ol { padding-left: 22px; }
+    ol li { margin-bottom: 8px; padding-left: 4px; }
+    ol li::marker { font-weight: 700; color: var(--em-ink); }
+    .app { background: var(--em); margin-top: 72px; overflow: hidden; }
+    .app .w { display: grid; grid-template-columns: 1.35fr .65fr; gap: 30px; align-items: end; }
+    .app .text { padding: 60px 0; }
+    .app h2 { max-width: 13em; }
+    .app p { max-width: 31em; margin-top: 12px; }
+    .app .bild { width: 250px; margin: 46px auto -120px; border: 8px solid var(--ink); border-radius: 38px; overflow: hidden; }
+    .stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .store { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: #fff; text-decoration: none; border-radius: 16px; padding: 11px 20px 11px 15px; line-height: 1.1; }
+    .store svg { width: 26px; height: 26px; flex: none; }
+    .store small { display: block; font-size: 11.5px; opacity: .8; }
+    .store b { display: block; font-size: 19px; font-weight: 700; white-space: nowrap; }
+    .fragen h3 { font-size: 20px; margin: 24px 0 4px; letter-spacing: -.01em; line-height: 1.3; }
+    .fragen p { max-width: 41em; color: var(--ink); }
+    .klein { padding-top: 48px; padding-bottom: 52px; font-size: 15px; color: var(--soft); }
+    .klein p { max-width: 50em; margin-bottom: 8px; }
+    .foot { background: var(--forest); color: #CFE3D9; }
+    .foot .w { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; padding-top: 28px; padding-bottom: 32px; font-size: 15px; }
+    .foot a { color: #fff; }
+    .foot span { margin-left: auto; }
+    @media (max-width: 820px) {
+      .w { padding: 0 18px; }
+      .top { padding-top: 14px; padding-bottom: 14px; }
+      .top nav a:first-child { display: none; }
+      .kopf { padding-top: 12px; }
+      .menue { grid-template-columns: 1fr; gap: 0; margin-top: 22px; }
+      .menue a { grid-template-columns: 92px 1fr auto; align-items: center; gap: 14px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 17px; }
+      .menue img { margin: 0; border-radius: 10px; }
+      .menue b { text-align: right; }
+      .menue b small { display: block; }
+      .teil { padding-top: 48px; }
+      .gericht { grid-template: "bild" "was" "weg" / minmax(0, 1fr); gap: 16px; padding-top: 30px; }
+      .gericht + .gericht { margin-top: 32px; }
+      .app .w { grid-template-columns: 1fr; gap: 0; }
+      .app .text { padding: 44px 0 0; }
+      .app .bild { width: 220px; margin: 30px auto -190px; }
+      .store { flex: 1 1 150px; padding: 10px 12px; }
+      .store b { font-size: 17px; }
+      .foot span { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body data-woche="{{WOCHE}}">
+  <header class="w top">
+    <a class="brand" href="/"><img src="/assets/img/logo-96.webp" alt="" width="38" height="38">Schlaukorb</a>
+    <nav aria-label="Hauptmenü"><a href="/">Die App</a><a href="/ratgeber/">Ratgeber</a></nav>
+  </header>
+  <main>
+    <section class="w kopf">
+      <p class="woche">{{ZEITRAUM}}</p>
+      <h1>{{H1}}</h1>
+      <p class="alt" id="alt" hidden>Diese Angebote sind vorbei. Die neue Auswahl steht hier ab Sonntagvormittag.</p>
+      <p class="intro">{{INTRO}}</p>
+      <ul class="menue">
+        {{MENUE}}
+      </ul>
+    </section>
+
+    <section class="w teil">
+      <h2>{{ANZAHL}} Lidl-Angebote, mit denen du gut kochst</h2>
+      <p>{{TABELLENTEXT}}</p>
+      <table>
+        <thead><tr><th scope="col">Angebot</th><th scope="col">Preis</th><th scope="col">Kilopreis</th></tr></thead>
+        <tbody>
+          {{TABELLE}}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="w teil">
+      <h2>Was koche ich daraus?</h2>
+      <p>Fünf Abendessen. Gerechnet ist immer nur die Menge, die du wirklich brauchst.</p>{{GERICHTE}}
+    </section>
+
+    <section class="app">
+      <div class="w">
+        <div class="text">
+          <h2>Das Gleiche für deine Märkte</h2>
+          <p>Die Schlaukorb-App macht aus den Angeboten von {{KETTEN}} Supermarktketten deinen Wochenplan, mit Rezepten, Preisen und Einkaufsliste. Angebote, Einkaufsliste und ein Plan mit 3 Gerichten pro Woche sind kostenlos, ohne Konto.</p>
+          <div class="stores">
+            <a class="store" href="{{IOS}}">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.62c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.32-3.5zM14.2 6.16c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.67-.92 2.66.97.08 1.96-.49 2.56-1.21z"/></svg>
+              <span><small>Laden im</small><b>App Store</b></span>
+            </a>
+            <a class="store" href="{{ANDROID}}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.2 13.4 12l-9.8 9.8c-.36-.2-.6-.6-.6-1.07V3.27c0-.47.24-.87.6-1.07z"/><path fill="#FBBC04" d="m16.7 15.3-3.3-3.3 3.3-3.3 3.72 2.13c.75.43.75 1.91 0 2.34L16.7 15.3z"/><path fill="#4285F4" d="M16.7 15.3 13.4 12l-9.8 9.8c.3.17.68.18 1.03-.02L16.7 15.3z"/><path fill="#EA4335" d="M16.7 8.7 4.63.22C4.28.02 3.9.03 3.6.2L13.4 12l3.3-3.3z"/></svg>
+              <span><small>Jetzt bei</small><b>Google Play</b></span>
+            </a>
+          </div>
+        </div>
+        <div class="bild"><img src="/assets/img/screen-rezept-400.webp" width="400" height="867" loading="lazy" decoding="async" alt="Rezept in der Schlaukorb-App: 7 von 7 Zutaten diese Woche im Angebot"></div>
+      </div>
+    </section>
+
+    <section class="w teil fragen">
+      <h2>Kurz gefragt</h2>
+        {{FRAGEN}}
+    </section>
+
+    <section class="w klein">
+      <p>Stand {{STAND}}. Preise aus dem Lidl-Prospekt, ohne Gewähr. Angebote gibt es, solange der Vorrat reicht. Den ganzen Prospekt zeigt <a href="https://www.lidl.de/c/online-prospekte/s10005610" rel="noopener">Lidl auf lidl.de</a>.</p>
+      <p>Die Fotos sind mit KI erstellte Serviervorschläge. Schlaukorb ist eine unabhängige App und gehört nicht zu Lidl.</p>
+      <p>Mehr dazu: <a href="/ratgeber/angebote-rezepte-aldi-lidl-rewe/">So planst du deine Woche aus den Angeboten von Aldi, Lidl und REWE</a></p>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="w">
+      <a href="/ratgeber/">Ratgeber</a>
+      <a href="/impressum/">Impressum</a>
+      <a href="/datenschutz/">Datenschutz</a>
+      <a href="/nutzungsbedingungen/">Nutzungsbedingungen</a>
+      <a href="https://www.youtube.com/@Schlaukorb">YouTube</a>
+      <a href="https://www.tiktok.com/@schlaukorb">TikTok</a>
+      <a href="mailto:hallo@schlaukorb.app">hallo@schlaukorb.app</a>
+      <span>© {{JAHR}} Schlaukorb</span>
+    </div>
+  </footer>
+  <script>if (new Date() > new Date('{{ENDE}}T23:59:59+01:00')) document.getElementById('alt').hidden = false;</script>
+</body>
+</html>

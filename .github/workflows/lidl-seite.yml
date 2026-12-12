@@ -1,0 +1,58 @@
+# Baut https://schlaukorb.app/angebote/lidl/ jeden Sonntag für die neue Woche.
+# Der Angebots-Lauf der App startet samstags um 22:00 UTC. Sind die Daten noch nicht da, versucht es der nächste Termin.
+# Fehlen sie am Montag immer noch, schlägt der Lauf fehl und GitHub schickt eine Mail. Die alte Seite bleibt stehen.
+name: Lidl-Seite
+
+on:
+  schedule:
+    - cron: '37 4 * * 0'
+    - cron: '37 7 * * 0'
+    - cron: '37 11 * * 0'
+    - cron: '37 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: lidl-seite
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Seite bauen
+        run: python tools/lidl/build_lidl.py ${{ github.event.schedule == '37 6 * * 1' && '--streng' || '' }}
+      - name: Speichern
+        id: speichern
+        run: |
+          git add angebote sitemap.xml tools/lidl/verlauf.json
+          if git diff --cached --quiet; then echo "Nichts Neues."; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Lidl-Seite: neue Woche"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "neu=ja" >> "$GITHUB_OUTPUT"
+      - name: Veröffentlichen, nachsehen, Bing Bescheid geben
+        if: steps.speichern.outputs.neu == 'ja'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Ein Push aus einer Action stößt GitHub Pages nicht von selbst an
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          woche=$(grep -o 'data-woche="[0-9-]*"' angebote/lidl/index.html)
+          for i in $(seq 1 40); do
+            if curl -fsS "https://schlaukorb.app/angebote/lidl/?v=$GITHUB_RUN_ID$i" | grep -q "$woche"; then
+              echo "Live: $woche"
+              curl -fsS "https://api.indexnow.org/indexnow?url=https://schlaukorb.app/angebote/lidl/&key=683f3c28fd1ee5e8299925a749f31d80" || echo "IndexNow hat nicht geantwortet (nicht schlimm)"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "Nach 10 Minuten noch nicht live" && exit 1

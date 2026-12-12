@@ -1,0 +1,1643 @@
+{
+ "stand": "2026-12-12",
+ "gerichte": [
+  {
+   "slug": "butter-chicken",
+   "titel": "Butter Chicken mit Reis",
+   "portionen": 2,
+   "minuten": 30,
+   "gruppe": "haehnchen",
+   "nudeln": false,
+   "ohne_fleisch": false,
+   "kcal": 725,
+   "eiweiss": 54,
+   "foto_quelle": "A1",
+   "zutaten": [
+    {
+     "name": "Hähnchenbrust",
+     "menge": "400 g",
+     "key": "haehnchen",
+     "bedarf": 400
+    },
+    {
+     "name": "Basmatireis",
+     "menge": "140 g",
+     "key": "reis",
+     "bedarf": 140
+    },
+    {
+     "name": "passierte Tomaten",
+     "menge": "250 g",
+     "key": "passata",
+     "bedarf": 250
+    },
+    {
+     "name": "Schlagsahne",
+     "menge": "100 ml",
+     "key": "sahne",
+     "bedarf": 100
+    },
+    {
+     "name": "Butter",
+     "menge": "20 g",
+     "key": "butter",
+     "bedarf": 20
+    },
+    {
+     "name": "Currypulver",
+     "menge": "2 TL",
+     "key": null,
+     "bedarf": 0
+    }
+   ],
+   "schritte": [
+    "Reis nach Packung kochen.",
+    "Hähnchen würfeln, salzen und in der Butter 5 Minuten rundum goldbraun braten. Currypulver kurz mitrösten.",
+    "Passierte Tomaten dazugeben und 10 Minuten leise köcheln lassen. Sahne einrühren, abschmecken und mit dem Reis servieren."
+   ]
+  },
+  {
+   "slug": "caesar-salad-mit-haehnchen",
+   "titel": "Caesar Salad mit Hähnchen",
+   "portionen": 2,
+   "minuten": 25,
+   "gruppe": "haehnchen",
+   "nudeln": false,
+   "ohne_fleisch": false,
+   "kcal": 515,
+   "eiweiss": 60,
+   "foto_quelle": "A2",
+   "zutaten": [
+    {
+     "name": "Hähnchenbrust",
+     "menge": "400 g",
+     "key": "haehnchen",
+     "bedarf": 400
+    },
+    {
+     "name": "Eisbergsalat",
+     "menge": "1",
+     "key": "eisberg",
+     "bedarf": 1
+    },
+    {
+     "name": "Parmesan",
+     "menge": "30 g",
+     "key": "parmesan",
+     "bedarf": 30
+    },
+    {
+     "name": "Toastbrot",
+     "menge": "80 g",
+     "key": "toast",
+     "bedarf": 80
+    },
+    {
+     "name": "Naturjoghurt",
+     "menge": "150 g",
+     "key": "joghurt",
+     "bedarf": 150
+    },
+    {
+     "name": "Senf",
+     "menge": "1 EL",
+     "key": null,
+     "bedarf": 0
+    },
+    {
+     "name": "Olivenöl",
+     "menge": "1 EL",
+     "key": null,
+     "bedarf": 0
+    }
+   ],
+   "schritte": [
+    "Toast würfeln und in der Hälfte des Öls knusprig braten, dann aus der Pfanne nehmen.",
+    "Hähnchen salzen und im restlichen Öl 6 bis 8 Minuten je Seite durchbraten, danach in Streifen schneiden.",
+    "Joghurt mit Senf, Salz und Pfeffer verrühren. Salat zerpflücken und mit Dressing, Hähnchen, Croûtons und gehobeltem Parmesan mischen."
+   ]
+  },
+  {
+   "slug": "haehnchen-fajita-bowl",
+   "titel": "Hähnchen-Fajita-Bowl",
+   "portionen": 2,
+   "minuten": 25,
+   "gruppe": "haehnchen",
+   "nudeln": false,
+   "ohne_fleisch": false,
+   "kcal": 675,
+   "eiweiss": 64,
+   "foto_quelle": "A3",
+   "zutaten": [
+    {
+     "name": "Hähnchenbrust",
+     "menge": "400 g",
+     "key": "haehnchen",
+     "bedarf": 400
+    },
+    {
+     "name": "Basmatireis",
+     "menge": "140 g",
+     "key": "reis",
+     "bedarf": 140
+    },
+    {
+     "name": "Spitzpaprika",
+     "menge": "250 g",
+     "key": "spitzpaprika",
+     "bedarf": 250
+    },
+    {
+     "name": "Kidneybohnen",
+     "menge": "1 Dose",
+     "key": "kidney",
+     "bedarf": 1
+    },
+    {
+     "name": "Naturjoghurt",
+     "menge": "100 g",
+     "key": "joghurt",
+     "bedarf": 100
+    },
+    {
+     "name": "Paprikapulver",
+     "menge": "2 TL",
+     "key": null,
+     "bedarf": 0
+    }
+   ],
+   "schritte": [
+    "Reis nach Packung kochen.",
+    "Hähnchen in Streifen schneiden, mit Paprikapulver und Salz würzen und 6 Minuten scharf anbraten. Paprikastreifen dazugeben und 4 Minuten mitbraten.",
+    "Bohnen abspülen und kurz mit erwärmen. Alles auf dem Reis anrichten, Joghurt obendrauf."
+   ]
+  },
+  {
+   "slug": "caprese-haehnchen-mit-ofenkartoffeln",
+   "titel": "Caprese-Hähnchen mit Ofenkartoffeln",
+   "portionen": 2,
+   "minuten": 45,
+   "gruppe": "haehnchen",
+   "nudeln": false,
+   "ohne_fleisch": false,
+   "kcal": 665,
+   "eiweiss": 64,
+   "foto_quelle": "A4",
+   "zutaten": [
+    {
+     "name": "Hähnchenbrust",
+     "menge": "400 g",
+     "key": "haehnchen",
+     "bedarf": 400
+    },
+    {
+     "name": "Kartoffeln",
+     "menge": "600 g",
+     "key": "kartoffeln",
+     "bedarf": 600
+    },
+    {
+     "name": "Mozzarella",
+     "menge": "125 g",
+     "key": "mozzarella",
+     "bedarf": 125
+    },
+    {
+     "name": "kleine Tomaten",
+     "menge": "150 g",
+     "key": "tomatenmix",
+     "bedarf": 150
+    },
+    {
+     "name": "Olivenöl",
+     "menge": "1 EL",
+     "key": null,
+     "bedarf": 0
+    },
+    {
+     "name": "italienische Kräuter",
+     "menge": "1 TL",
+     "key": null,
+     "bedarf": 0
+    }
+   ],
+   "schritte": [
+    "Ofen auf 200 °C vorheizen. Kartoffelspalten mit Öl und Salz mischen und 20 Minuten backen.",
+    "Hähnchen salzen und mit aufs Blech legen. Tomaten, Mozzarella und Kräuter darauf verteilen.",
+    "Weitere 20 bis 25 Minuten backen, bis das Fleisch durch ist."
+   ]
+  },
+  {
+   "slug": "pesto-haehnchen-nudeln",
+   "titel": "Pesto-Hähnchen-Nudeln",
+   "portionen": 2,
+   "minuten": 20,
+   "gruppe": "haehnchen",
+   "nudeln": true,
+   "ohne_fleisch": false,
+   "kcal": 770,
+   "eiweiss": 64,
+   "foto_quelle": "A5",
+   "zutaten": [
+    {
+     "name": "Hähnchenbrust",
+     "menge": "400 g",
+     "key": "haehnchen",
+     "bedarf": 400
+    },
+    {
+     "name": "Nudeln",
+     "menge": "180 g",
+     "key": "pasta",
+     "bedarf": 180
+    },
+    {
+     "name": "Pesto",
+     "menge": "80 g",
+     "key": "pesto",
+     "bedarf": 80
+    },
+    {
+     "name": "kleine Tomaten",
+     "menge": "150 g",
+     "key": "tomatenmix",
+     "bedarf": 150
+    },
+    {
+     "name": "Parmesan",
+     "menge": "20 g",
+     "key": "parmesan",
+     "bedarf": 20
+    }
+   ],
+   "schritte": [
+    "Nudeln kochen und eine Tasse Nudelwasser aufheben.",
+    "Hähnchen in Stücke schneiden, salzen und 8 Minuten goldbraun braten. Halbierte Tomaten 2 Minuten mitbraten.",
+    "Nudeln, Pesto und etwas Nudelwasser untermischen, Parmesan darüberreiben."
+   ]
+  },
+  {
+   "slug": "cheeseburger-mit-ofenkartoffeln",
+   "titel": "Cheeseburger mit Ofenkartoffeln",
+   "portionen": 4,
+   "minuten": 45,
+   "gruppe": "hack",
+   "nudeln": false,
+   "ohne_fleisch": false,
+   "kcal": 815,
+   "eiweiss": 42,
+   "foto_quelle": "B1",
+   "zutaten": [
+    {
+     "name": "Hackfleisch",
+     "menge": "500 g",
+     "key": "hack",
+     "bedarf": 500
+    },
+    {
+     "name": "Burger-Brötchen",
+     "menge": "4",
+     "key": "buns",
+     "bedarf": 4
+    },
+    {
+     "name": "Cheddar",
+     "menge": "100 g",
+     "key": "cheddar",
+     "bedarf": 100
+    },
+    {
+     "name": "Eisbergsalat",
+     "menge": "½",
+     "key": "eisberg",
+     "bedarf": 0.5
+    },
+    {
+     "name": "Kartoffeln",
+     "menge": "1 kg",
+     "key": "kartoffeln",
+     "bedarf": 1000
+    },
+    {
+     "name": "Zwiebel",
+     "menge": "1",
+     "key": "zwiebel",
+     "bedarf": 1
+    },
+    {
+     "name": "Ketchup",
+     "menge": "4 EL",
+     "key": null,
+     "bedarf": 0
+    },
+    {
+     "name": "Öl",
+     "menge": "2 EL",
+     "key": null,
+     "bedarf": 0
+    }
+   ],
+   "schritte": [
+    "Kartoffelspalten mit Öl und Salz mischen und bei 200 °C 35 Minuten backen.",
+    "Hackfleisch salzen, 4 flache Patties formen und 4 Minuten je Seite durchbraten. Zwiebelringe mitbraten, Cheddar in der letzten Minute auf den Patties schmelzen.",
+    "Brötchen kurz anrösten und mit Ketchup, Salat, Patty und Zwiebeln belegen."
+   ]
+  },
+  {
+   "slug": "nudeln-bolognese",
+   "titel": "Nudeln Bolognese",
+   "portionen": 4,
+   "minuten": 35,
+   "gruppe": "hack",
+   "nudeln": true,
+   "ohne_fleisch": false,
+   "kcal": 835,
+   "eiweiss": 44,
+   "foto_quelle": "B2",
+   "zutaten": [
+    {
+     "name": "Hackfleisch",
+     "menge": "500 g",
+     "key": "hack",
+     "bedarf": 500
+    },
+    {
+     "name": "Nudeln",
+     "menge": "500 g",
+     "key": "pasta",
+     "bedarf": 500
+    },
+    {
+     "name": "passierte Tomaten",
+     "menge": "1 kg",
+     "key": "passata",
+     "bedarf": 1000
+    },
+    {
+     "name": "Möhren",
+     "menge": "200 g",
+     "key": "moehren",
+     "bedarf": 200
+    },
+    {
+     "name": "Zwiebel",
+     "menge": "1",
+     "key": "zwiebel",
+     "bedarf": 1
+    },
+    {
+     "name": "Öl",
+     "menge": "1 EL",
+     "key": null,
+     "bedarf": 0
+    }
+   ],
+   "schritte": [
+    "Zwiebel und Möhren klein würfeln und 5 Minuten in Öl anbraten.",
+    "Hackfleisch dazugeben, krümelig braten, salzen und pfeffern. Tomaten dazu und 20 Minuten köcheln lassen.",
+    "Nudeln kochen und mit der Soße servieren."
+   ]
+  },
+  {
+   "slug": "haehnchenkeulen-vom-blech",
+   "titel": "Hähnchenkeulen vom Blech",
+   "portionen": 4,
+   "minuten": 60,
+   "gruppe": "keulen",
+   "nudeln": false,
+   "ohne_fleisch": false,
+   "kcal": 1100,
+   "eiweiss": 70,
+   "foto_quelle": "B3",
+   "zutaten": [
+    {
+     "name": "Hähnchenkeulen",
+     "menge": "2 kg",
+     "key": "keulen",
+     "bedarf": 2000
+    },
+    {
+     "name": "Kartoffeln",
+     "menge": "1 kg",
+     "key": "kartoffeln",
+     "bedarf": 1000
+    },
+    {
+     "name": "Möhren",
+     "menge": "500 g",
+     "key": "moehren",
+     "bedarf": 500
+    },
+    {
+     "name": "Zwiebeln",
+     "menge": "2",
+     "key": "zwiebel",
+     "bedarf": 2
+    },
+    {
+     "name": "Öl",
+     "menge": "3 EL",
+     "key": null,
+     "bedarf": 0
+    },
+    {
+     "name": "Paprikapulver",
+     "menge": "2 TL",
+     "key": null,
+     "bedarf": 0
+    }
+   ],
+   "schritte": [
+    "Ofen auf 200 °C vorheizen. Kartoffeln, Möhren und Zwiebeln in Stücke schneiden.",
+    "Alles mit Öl, Salz und Paprikapulver mischen und mit den Keulen auf ein Blech legen.",
+    "50 Minuten backen, bis die Haut knusprig und das Fleisch am Knochen durch ist."
+   ]
+  },
+  {
+   "slug": "bratwurst-mit-kartoffelpueree-und-sauerkraut",
+   "titel": "Bratwurst mit Kartoffelpüree und Sauerkraut",
+   "portionen": 4,
+   "minuten": 35,
+   "gruppe": "bratwurst",
+   "nudeln": false,
+   "ohne_fleisch": false,
+   "kcal": 885,
+   "eiweiss": 34,
+   "foto_quelle": "B4",
+   "zutaten": [
+    {
+     "name": "Bratwurst",
+     "menge": "800 g",
+     "key": "bratwurst",
+     "bedarf": 800
+    },
+    {
+     "name": "Kartoffeln",
+     "menge": "1 kg",
+     "key": "kartoffeln",
+     "bedarf": 1000
+    },
+    {
+     "name": "Sauerkraut",
+     "menge": "500 g",
+     "key": "sauerkraut",
+     "bedarf": 500
+    },
+    {
+     "name": "Milch",
+     "menge": "200 ml",
+     "key": "milch",
+     "bedarf": 200
+    },
+    {
+     "name": "Butter",
+     "menge": "30 g",
+     "key": "butter",
+     "bedarf": 30
+    }
+   ],
+   "schritte": [
+    "Kartoffeln schälen und in Salzwasser 20 Minuten weich kochen.",
+    "Bratwurst bei mittlerer Hitze 12 Minuten rundum braten. Sauerkraut in einem Topf erwärmen.",
+    "Kartoffeln mit Milch und Butter stampfen, salzen und mit Wurst und Kraut servieren."
+   ]
+  },
+  {
+   "slug": "nudelauflauf-mit-wurstbaellchen",
+   "titel": "Nudelauflauf mit Wurstbällchen",
+   "portionen": 4,
+   "minuten": 45,
+   "gruppe": "bratwurst",
+   "nudeln": true,
+   "ohne_fleisch": false,
+   "kcal": 1000,
+   "eiweiss": 46,
+   "foto_quelle": "B5",
+   "zutaten": [
+    {
+     "name": "Bratwurst",
+     "menge": "400 g",
+     "key": "bratwurst",
+     "bedarf": 400
+    },
+    {
+     "name": "Nudeln",
+     "menge": "500 g",
+     "key": "pasta",
+     "bedarf": 500
+    },
+    {
+     "name": "passierte Tomaten",
+     "menge": "500 g",
+     "key": "passata",
+     "bedarf": 500
+    },
+    {
+     "name": "Mozzarella",
+     "menge": "250 g",
+     "key": "mozzarella",
+     "bedarf": 250
+    },
+    {
+     "name": "Cheddar",
+     "menge": "75 g",
+     "key": "cheddar",
+     "bedarf": 75
+    },
+    {
+     "name": "Zwiebel",
+     "menge": "1",
+     "key": "zwiebel",
+     "bedarf": 1
+    }
+   ],
+   "schritte": [
+    "Nudeln knapp bissfest kochen. Wurst aus der Pelle drücken, zu kleinen Bällchen formen und mit der gewürfelten Zwiebel 8 Minuten braten.",
+    "Tomaten dazugeben, salzen, mit den Nudeln mischen und in eine Auflaufform füllen.",
+    "Käse darauf verteilen und bei 200 °C 20 Minuten backen."
+   ]
+  },
+  {
+   "slug": "lachs-sahne-nudeln",
+   "titel": "Lachs-Sahne-Nudeln",
+   "portionen": 4,
+   "minuten": 20,
+   "gruppe": "lachs",
+   "nudeln": true,
+   "ohne_fleisch": false,
+   "kcal": 710,
+   "eiweiss": 30,
+   "foto_quelle": "C1",
+   "zutaten": [
+    {
+     "name": "Räucherlachs",
+     "menge": "200 g",
+     "key": "lachs",
+     "bedarf": 200
+    },
+    {
+     "name": "Nudeln",
+     "menge": "500 g",
+     "key": "pasta",
+     "bedarf": 500
+    },
+    {
+     "name": "Schlagsahne",
+     "menge": "200 ml",
+     "key": "sahne",
+     "bedarf": 200
+    },
+    {
+     "name": "Blattspinat",
+     "menge": "250 g",
+     "key": "spinat",
+     "bedarf": 250
+    },
+    {
+     "name": "Zwiebel",
+     "menge": "1",
+     "key": "zwiebel",
+     "bedarf": 1
+    }
+   ],
+   "schritte": [
+    "Nudeln kochen und eine Tasse Nudelwasser aufheben.",
+    "Zwiebel würfeln und mit dem Spinat andünsten. Sahne und etwas Nudelwasser dazugeben.",
+    "Nudeln und Lachsstreifen unterheben und mit Pfeffer abschmecken."
+   ]
+  },
+  {
+   "slug": "gorgonzola-gnocchi-mit-walnuessen",
+   "titel": "Gorgonzola-Gnocchi mit Walnüssen",
+   "portionen": 4,
+   "minuten": 15,
+   "gruppe": "kaese",
+   "nudeln": false,
+   "ohne_fleisch": true,
+   "kcal": 805,
+   "eiweiss": 22,
+   "foto_quelle": "C2",
+   "zutaten": [
+    {
+     "name": "Gnocchi",
+     "menge": "1 kg",
+     "key": "gnocchi",
+     "bedarf": 1000
+    },
+    {
+     "name": "Gorgonzola",
+     "menge": "200 g",
+     "key": "gorgonzola",
+     "bedarf": 200
+    },
+    {
+     "name": "Schlagsahne",
+     "menge": "200 ml",
+     "key": "sahne",
+     "bedarf": 200
+    },
+    {
+     "name": "Walnüsse",
+     "menge": "40 g",
+     "key": "walnuss",
+     "bedarf": 40
+    }
+   ],
+   "schritte": [
+    "Gnocchi in etwas Öl 8 Minuten goldbraun braten.",
+    "Sahne dazugeben und den Gorgonzola darin schmelzen.",
+    "Mit gehackten Walnüssen und Pfeffer bestreuen."
+   ]
+  },
+  {
+   "slug": "quesadillas-mit-cheddar-und-bohnen",
+   "titel": "Quesadillas mit Cheddar und Bohnen",
+   "portionen": 4,
+   "minuten": 20,
+   "gruppe": "kaese",
+   "nudeln": false,
+   "ohne_fleisch": true,
+   "kcal": 735,
+   "eiweiss": 30,
+   "foto_quelle": "C3",
+   "zutaten": [
+    {
+     "name": "Tortilla-Wraps",
+     "menge": "8",
+     "key": "wraps",
+     "bedarf": 8
+    },
+    {
+     "name": "Cheddar",
+     "menge": "175 g",
+     "key": "cheddar",
+     "bedarf": 175
+    },
+    {
+     "name": "Kidneybohnen",
+     "menge": "1 Dose",
+     "key": "kidney",
+     "bedarf": 1
+    },
+    {
+     "name": "Mais",
+     "menge": "1 Dose",
+     "key": "mais",
+     "bedarf": 1
+    },
+    {
+     "name": "Spitzpaprika",
+     "menge": "250 g",
+     "key": "spitzpaprika",
+     "bedarf": 250
+    },
+    {
+     "name": "saure Sahne",
+     "menge": "200 g",
+     "key": "sauresahne",
+     "bedarf": 200
+    }
+   ],
+   "schritte": [
+    "Bohnen abspülen und grob zerdrücken. Mit Mais und gewürfelter Paprika mischen und salzen.",
+    "Wraps zur Hälfte belegen, Cheddar darüberreiben und zuklappen.",
+    "In der Pfanne ohne Öl 2 Minuten je Seite braten und mit saurer Sahne servieren."
+   ]
+  },
+  {
+   "slug": "gebratener-reis-mit-garnelen",
+   "titel": "Gebratener Reis mit Garnelen",
+   "portionen": 4,
+   "minuten": 25,
+   "gruppe": "garnelen",
+   "nudeln": false,
+   "ohne_fleisch": false,
+   "kcal": 455,
+   "eiweiss": 31,
+   "foto_quelle": "C4",
+   "zutaten": [
+    {
+     "name": "Garnelen",
+     "menge": "360 g",
+     "key": "garnelen",
+     "bedarf": 360
+    },
+    {
+     "name": "Reis",
+     "menge": "300 g",
+     "key": "reis",
+     "bedarf": 300
+    },
+    {
+     "name": "Eier",
+     "menge": "3",
+     "key": "eier",
+     "bedarf": 3
+    },
+    {
+     "name": "Erbsen",
+     "menge": "150 g",
+     "key": "erbsen",
+     "bedarf": 150
+    },
+    {
+     "name": "Frühlingszwiebeln",
+     "menge": "1 Bund",
+     "key": "lauchzwiebel",
+     "bedarf": 1
+    },
+    {
+     "name": "Sojasauce",
+     "menge": "4 EL",
+     "key": null,
+     "bedarf": 0
+    }
+   ],
+   "schritte": [
+    "Reis kochen und kurz ausdampfen lassen.",
+    "Aufgetaute Garnelen 4 Minuten braten und herausnehmen. Eier in derselben Pfanne stocken lassen und zerteilen.",
+    "Reis, Erbsen und Sojasauce kräftig anbraten. Garnelen, Ei und Frühlingszwiebeln untermischen."
+   ]
+  },
+  {
+   "slug": "shakshuka-mit-fladenbrot",
+   "titel": "Shakshuka mit Fladenbrot",
+   "portionen": 4,
+   "minuten": 25,
+   "gruppe": "eier",
+   "nudeln": false,
+   "ohne_fleisch": true,
+   "kcal": 580,
+   "eiweiss": 30,
+   "foto_quelle": "C5",
+   "zutaten": [
+    {
+     "name": "Eier",
+     "menge": "8",
+     "key": "eier",
+     "bedarf": 8
+    },
+    {
+     "name": "stückige Tomaten",
+     "menge": "2 Dosen",
+     "key": "dosentomaten",
+     "bedarf": 2
+    },
+    {
+     "name": "Spitzpaprika",
+     "menge": "250 g",
+     "key": "spitzpaprika",
+     "bedarf": 250
+    },
+    {
+     "name": "Weißkäse",
+     "menge": "150 g",
+     "key": "weisskaese",
+     "bedarf": 150
+    },
+    {
+     "name": "Zwiebel",
+     "menge": "1",
+     "key": "zwiebel",
+     "bedarf": 1
+    },
+    {
+     "name": "Fladenbrot",
+     "menge": "1",
+     "key": "fladenbrot",
+     "bedarf": 1
+    },
+    {
+     "name": "Öl",
+     "menge": "2 EL",
+     "key": null,
+     "bedarf": 0
+    }
+   ],
+   "schritte": [
+    "Zwiebel und Paprika würfeln und 5 Minuten in Öl anbraten. Tomaten dazu, 5 Minuten köcheln lassen und salzen.",
+    "8 Mulden eindrücken, die Eier hineinschlagen, Deckel drauf und 7 Minuten stocken lassen.",
+    "Weißkäse darüberkrümeln und mit Fladenbrot essen."
+   ]
+  },
+  {
+   "slug": "burger-bowl-mit-cheddar",
+   "titel": "Burger-Bowl mit Cheddar",
+   "portionen": 2,
+   "minuten": 30,
+   "gruppe": "hack",
+   "nudeln": false,
+   "ohne_fleisch": false,
+   "kcal": 780,
+   "eiweiss": 52,
+   "foto_quelle": "D1",
+   "zutaten": [
+    {
+     "name": "Hackfleisch",
+     "menge": "400 g",
+     "key": "hack",
+     "bedarf": 400
+    },
+    {
+     "name": "Kartoffeln",
+     "menge": "500 g",
+     "key": "kartoffeln",
+     "bedarf": 500
+    },
+    {
+     "name": "Eisbergsalat",
+     "menge": "½",
+     "key": "eisberg",
+     "bedarf": 0.5
+    },
+    {
+     "name": "Cheddar",
+     "menge": "50 g",
+     "key": "cheddar",
+     "bedarf": 50
+    },
+    {
+     "name": "kleine Tomaten",
+     "menge": "100 g",
+     "key": "tomatenmix",
+     "bedarf": 100
+    },
+    {
+     "name": "Ketchup",
+     "menge": "2 EL",
+     "key": null,
+     "bedarf": 0
+    },
+    {
+     "name": "Senf",
+     "menge": "1 EL",
+     "key": null,
+     "bedarf": 0
+    }
+   ],
+   "schritte": [
+    "Kartoffeln würfeln und in Öl 20 Minuten goldbraun braten.",
+    "Hackfleisch in einer zweiten Pfanne krümelig braten, salzen und pfeffern.",
+    "Salat, Kartoffeln, Hack und Tomaten in Schüsseln geben und Cheddar darüberreiben. Ketchup und Senf verrühren und als Soße darübergeben."
+   ]
+  },
+  {
+   "slug": "koettbullar-mit-kartoffelpueree",
+   "titel": "Köttbullar mit Kartoffelpüree",
+   "portionen": 2,
+   "minuten": 40,
+   "gruppe": "hack",
+   "nudeln": false,
+   "ohne_fleisch": false,
+   "kcal": 880,
+   "eiweiss": 47,
+   "foto_quelle": "D2",
+   "zutaten": [
+    {
+     "name": "Hackfleisch",
+     "menge": "400 g",
+     "key": "hack",
+     "bedarf": 400
+    },
+    {
+     "name": "Kartoffeln",
+     "menge": "500 g",
+     "key": "kartoffeln",
+     "bedarf": 500
+    },
+    {
+     "name": "Schlagsahne",
+     "menge": "100 ml",
+     "key": "sahne",
+     "bedarf": 100
+    },
+    {
+     "name": "Zwiebel",
+     "menge": "1",
+     "key": "zwiebel",
+     "bedarf": 1
+    },
+    {
+     "name": "Butter",
+     "menge": "10 g",
+     "key": "butter",
+     "bedarf": 10
+    },
+    {
+     "name": "Semmelbrösel",
+     "menge": "2 EL",
+     "key": null,
+     "bedarf": 0
+    },
+    {
+     "name": "Senf",
+     "menge": "1 TL",
+     "key": null,
+     "bedarf": 0
+    }
+   ],
+   "schritte": [
+    "Kartoffeln schälen und 20 Minuten in Salzwasser kochen.",
+    "Hackfleisch mit der halben, fein gewürfelten Zwiebel, Semmelbröseln, Salz und Pfeffer verkneten. Kleine Bällchen formen, 10 Minuten rundum braten und herausnehmen.",
+    "Restliche Zwiebel im Bratfett anbraten, Sahne, Senf und 100 ml Wasser dazugeben und 3 Minuten einkochen. Kartoffeln mit Butter und etwas Kochwasser stampfen."
+   ]
+  },
+  {
+   "slug": "hack-wraps-mit-joghurtsauce",
+   "titel": "Hack-Wraps mit Joghurtsauce",
+   "portionen": 2,
+   "minuten": 20,
+   "gruppe": "hack",
+   "nudeln": false,
+   "ohne_fleisch": false,
+   "kcal": 900,
+   "eiweiss": 53,
+   "foto_quelle": "D3",
+   "zutaten": [
+    {
+     "name": "Hackfleisch",
+     "menge": "400 g",
+     "key": "hack",
+     "bedarf": 400
+    },
+    {
+     "name": "Tortilla-Wraps",
+     "menge": "4",
+     "key": "wraps",
+     "bedarf": 4
+    },
+    {
+     "name": "Eisbergsalat",
+     "menge": "½",
+     "key": "eisberg",
+     "bedarf": 0.5
+    },
+    {
+     "name": "Naturjoghurt",
+     "menge": "150 g",
+     "key": "joghurt",
+     "bedarf": 150
+    },
+    {
+     "name": "kleine Tomaten",
+     "menge": "100 g",
+     "key": "tomatenmix",
+     "bedarf": 100
+    },
+    {
+     "name": "Paprikapulver",
+     "menge": "2 TL",
+     "key": null,
+     "bedarf": 0
+    }
+   ],
+   "schritte": [
+    "Hackfleisch krümelig braten und mit Paprikapulver, Salz und Pfeffer würzen.",
+    "Joghurt salzen und glatt rühren. Salat in Streifen schneiden, Tomaten würfeln.",
+    "Wraps kurz in der Pfanne erwärmen, belegen, aufrollen und halbieren."
+   ]
+  },
+  {
+   "slug": "nudeln-mit-hackbaellchen",
+   "titel": "Nudeln mit Hackbällchen in Tomatensauce",
+   "portionen": 2,
+   "minuten": 30,
+   "gruppe": "hack",
+   "nudeln": true,
+   "ohne_fleisch": false,
+   "kcal": 920,
+   "eiweiss": 57,
+   "foto_quelle": "D4",
+   "zutaten": [
+    {
+     "name": "Hackfleisch",
+     "menge": "400 g",
+     "key": "hack",
+     "bedarf": 400
+    },
+    {
+     "name": "Nudeln",
+     "menge": "180 g",
+     "key": "pasta",
+     "bedarf": 180
+    },
+    {
+     "name": "passierte Tomaten",
+     "menge": "400 g",
+     "key": "passata",
+     "bedarf": 400
+    },
+    {
+     "name": "Zwiebel",
+     "menge": "1",
+     "key": "zwiebel",
+     "bedarf": 1
+    },
+    {
+     "name": "Parmesan",
+     "menge": "20 g",
+     "key": "parmesan",
+     "bedarf": 20
+    },
+    {
+     "name": "Öl",
+     "menge": "1 EL",
+     "key": null,
+     "bedarf": 0
+    }
+   ],
+   "schritte": [
+    "Hackfleisch salzen, pfeffern, zu kleinen Bällchen formen und in Öl 6 Minuten rundum anbraten.",
+    "Gewürfelte Zwiebel kurz mitbraten, Tomaten dazugeben und 12 Minuten köcheln lassen.",
+    "Nudeln kochen, mit der Soße mischen und Parmesan darüberreiben."
+   ]
+  },
+  {
+   "slug": "paprika-hackpfanne-mit-reis",
+   "titel": "Paprika-Hackpfanne mit Reis und Weißkäse",
+   "portionen": 2,
+   "minuten": 25,
+   "gruppe": "hack",
+   "nudeln": false,
+   "ohne_fleisch": false,
+   "kcal": 865,
+   "eiweiss": 53,
+   "foto_quelle": "D5",
+   "zutaten": [
+    {
+     "name": "Hackfleisch",
+     "menge": "400 g",
+     "key": "hack",
+     "bedarf": 400
+    },
+    {
+     "name": "Reis",
+     "menge": "140 g",
+     "key": "reis",
+     "bedarf": 140
+    },
+    {
+     "name": "Spitzpaprika",
+     "menge": "250 g",
+     "key": "spitzpaprika",
+     "bedarf": 250
+    },
+    {
+     "name": "Weißkäse",
+     "menge": "80 g",
+     "key": "weisskaese",
+     "bedarf": 80
+    },
+    {
+     "name": "passierte Tomaten",
+     "menge": "200 g",
+     "key": "passata",
+     "bedarf": 200
+    },
+    {
+     "name": "Paprikapulver",
+     "menge": "1 TL",
+     "key": null,
+     "bedarf": 0
+    }
+   ],
+   "schritte": [
+    "Reis nach Packung kochen.",
+    "Hackfleisch krümelig braten und Paprikastreifen 5 Minuten mitbraten. Tomaten und Paprikapulver dazugeben, 5 Minuten köcheln lassen und salzen.",
+    "Mit dem Reis anrichten und Weißkäse darüberkrümeln."
+   ]
+  },
+  {
+   "slug": "tomaten-mozzarella-nudeln",
+   "titel": "Tomaten-Mozzarella-Nudeln",
+   "portionen": 2,
+   "minuten": 20,
+   "gruppe": "gemuese",
+   "nudeln": true,
+   "ohne_fleisch": true,
+   "kcal": 740,
+   "eiweiss": 29,
+   "foto_quelle": "E1",
+   "zutaten": [
+    {
+     "name": "Nudeln",
+     "menge": "250 g",
+     "key": "pasta",
+     "bedarf": 250
+    },
+    {
+     "name": "kleine Tomaten",
+     "menge": "300 g",
+     "key": "tomatenmix",
+     "bedarf": 300
+    },
+    {
+     "name": "Mozzarella",
+     "menge": "125 g",
+     "key": "mozzarella",
+     "bedarf": 125
+    },
+    {
+     "name": "Zwiebel",
+     "menge": "1",
+     "key": "zwiebel",
+     "bedarf": 1
+    },
+    {
+     "name": "Öl",
+     "menge": "2 EL",
+     "key": null,
+     "bedarf": 0
+    }
+   ],
+   "schritte": [
+    "Nudeln kochen.",
+    "Zwiebel würfeln und mit den Tomaten 8 Minuten in Öl schmoren, bis die Tomaten aufplatzen.",
+    "Nudeln untermischen, salzen und den Mozzarella darüberzupfen."
+   ]
+  },
+  {
+   "slug": "ofenkaese-mit-kartoffelspalten",
+   "titel": "Ofenkäse mit Kartoffelspalten und Salat",
+   "portionen": 2,
+   "minuten": 45,
+   "gruppe": "kaese",
+   "nudeln": false,
+   "ohne_fleisch": true,
+   "kcal": 690,
+   "eiweiss": 30,
+   "foto_quelle": "E2",
+   "zutaten": [
+    {
+     "name": "Ofenkäse",
+     "menge": "180 g",
+     "key": "ofenkaese",
+     "bedarf": 180
+    },
+    {
+     "name": "Kartoffeln",
+     "menge": "700 g",
+     "key": "kartoffeln",
+     "bedarf": 700
+    },
+    {
+     "name": "Eisbergsalat",
+     "menge": "½",
+     "key": "eisberg",
+     "bedarf": 0.5
+    },
+    {
+     "name": "Öl",
+     "menge": "2 EL",
+     "key": null,
+     "bedarf": 0
+    },
+    {
+     "name": "Essig",
+     "menge": "1 EL",
+     "key": null,
+     "bedarf": 0
+    }
+   ],
+   "schritte": [
+    "Kartoffelspalten mit 1 EL Öl und Salz mischen und bei 200 °C 40 Minuten backen.",
+    "Den Käse für die letzten 15 bis 20 Minuten mit in den Ofen stellen.",
+    "Salat mit Essig und restlichem Öl anmachen. Kartoffeln in den Käse dippen."
+   ]
+  },
+  {
+   "slug": "tomatensuppe-mit-kaese-toast",
+   "titel": "Tomatensuppe mit Käse-Toast",
+   "portionen": 2,
+   "minuten": 25,
+   "gruppe": "suppe",
+   "nudeln": false,
+   "ohne_fleisch": true,
+   "kcal": 570,
+   "eiweiss": 22,
+   "foto_quelle": "E3",
+   "zutaten": [
+    {
+     "name": "passierte Tomaten",
+     "menge": "500 g",
+     "key": "passata",
+     "bedarf": 500
+    },
+    {
+     "name": "Schlagsahne",
+     "menge": "100 ml",
+     "key": "sahne",
+     "bedarf": 100
+    },
+    {
+     "name": "Toastbrot",
+     "menge": "120 g",
+     "key": "toast",
+     "bedarf": 120
+    },
+    {
+     "name": "Cheddar",
+     "menge": "100 g",
+     "key": "cheddar",
+     "bedarf": 100
+    },
+    {
+     "name": "Zwiebel",
+     "menge": "1",
+     "key": "zwiebel",
+     "bedarf": 1
+    },
+    {
+     "name": "Gemüsebrühe",
+     "menge": "1 TL",
+     "key": null,
+     "bedarf": 0
+    }
+   ],
+   "schritte": [
+    "Zwiebel würfeln und andünsten. Tomaten und 200 ml Brühe dazugeben und 10 Minuten köcheln lassen.",
+    "Sahne einrühren und abschmecken.",
+    "Toast mit Cheddar füllen und in der Pfanne von beiden Seiten goldbraun braten."
+   ]
+  },
+  {
+   "slug": "kartoffel-tortilla-mit-salat",
+   "titel": "Kartoffel-Tortilla mit Salat",
+   "portionen": 2,
+   "minuten": 40,
+   "gruppe": "eier",
+   "nudeln": false,
+   "ohne_fleisch": true,
+   "kcal": 670,
+   "eiweiss": 31,
+   "foto_quelle": "E4",
+   "zutaten": [
+    {
+     "name": "Eier",
+     "menge": "6",
+     "key": "eier",
+     "bedarf": 6
+    },
+    {
+     "name": "Kartoffeln",
+     "menge": "600 g",
+     "key": "kartoffeln",
+     "bedarf": 600
+    },
+    {
+     "name": "Zwiebel",
+     "menge": "1",
+     "key": "zwiebel",
+     "bedarf": 1
+    },
+    {
+     "name": "Eisbergsalat",
+     "menge": "½",
+     "key": "eisberg",
+     "bedarf": 0.5
+    },
+    {
+     "name": "kleine Tomaten",
+     "menge": "200 g",
+     "key": "tomatenmix",
+     "bedarf": 200
+    },
+    {
+     "name": "Öl",
+     "menge": "3 EL",
+     "key": null,
+     "bedarf": 0
+    }
+   ],
+   "schritte": [
+    "Kartoffeln und Zwiebel in dünne Scheiben schneiden und in Öl bei mittlerer Hitze 20 Minuten weich braten.",
+    "Eier verquirlen, salzen, darübergießen und 8 Minuten stocken lassen. Wenden und 2 Minuten fertig braten.",
+    "Mit Salat und Tomaten servieren."
+   ]
+  },
+  {
+   "slug": "cremige-paprika-nudeln",
+   "titel": "Cremige Paprika-Nudeln",
+   "portionen": 2,
+   "minuten": 30,
+   "gruppe": "gemuese",
+   "nudeln": true,
+   "ohne_fleisch": true,
+   "kcal": 870,
+   "eiweiss": 29,
+   "foto_quelle": "E5",
+   "zutaten": [
+    {
+     "name": "Nudeln",
+     "menge": "250 g",
+     "key": "pasta",
+     "bedarf": 250
+    },
+    {
+     "name": "Spitzpaprika",
+     "menge": "500 g",
+     "key": "spitzpaprika",
+     "bedarf": 500
+    },
+    {
+     "name": "Schlagsahne",
+     "menge": "100 ml",
+     "key": "sahne",
+     "bedarf": 100
+    },
+    {
+     "name": "Cheddar",
+     "menge": "75 g",
+     "key": "cheddar",
+     "bedarf": 75
+    },
+    {
+     "name": "Zwiebel",
+     "menge": "1",
+     "key": "zwiebel",
+     "bedarf": 1
+    },
+    {
+     "name": "Öl",
+     "menge": "1 EL",
+     "key": null,
+     "bedarf": 0
+    }
+   ],
+   "schritte": [
+    "Nudeln kochen.",
+    "Paprika und Zwiebel grob schneiden und 15 Minuten in Öl weich braten. Mit der Sahne fein pürieren und salzen.",
+    "Mit den Nudeln mischen und Cheddar darüberreiben."
+   ]
+  },
+  {
+   "slug": "kaese-lauch-suppe-mit-hack",
+   "titel": "Käse-Lauch-Suppe mit Hack",
+   "portionen": 4,
+   "minuten": 30,
+   "gruppe": "hack",
+   "nudeln": false,
+   "ohne_fleisch": false,
+   "kcal": 490,
+   "eiweiss": 30,
+   "foto_quelle": "F1",
+   "zutaten": [
+    {
+     "name": "Hackfleisch",
+     "menge": "400 g",
+     "key": "hack",
+     "bedarf": 400
+    },
+    {
+     "name": "Lauch",
+     "menge": "500 g",
+     "key": "lauch",
+     "bedarf": 500
+    },
+    {
+     "name": "Schmelzkäse",
+     "menge": "200 g",
+     "key": "schmelzkaese",
+     "bedarf": 200
+    },
+    {
+     "name": "Schlagsahne",
+     "menge": "100 ml",
+     "key": "sahne",
+     "bedarf": 100
+    },
+    {
+     "name": "Zwiebel",
+     "menge": "1",
+     "key": "zwiebel",
+     "bedarf": 1
+    },
+    {
+     "name": "Gemüsebrühe",
+     "menge": "2 TL",
+     "key": null,
+     "bedarf": 0
+    }
+   ],
+   "schritte": [
+    "Hackfleisch und gewürfelte Zwiebel kräftig anbraten.",
+    "Lauchringe und 800 ml Brühe dazugeben und 15 Minuten kochen.",
+    "Schmelzkäse und Sahne einrühren und mit Pfeffer abschmecken."
+   ]
+  },
+  {
+   "slug": "huehnersuppe-mit-nudeln",
+   "titel": "Hühnersuppe mit Nudeln",
+   "portionen": 4,
+   "minuten": 60,
+   "gruppe": "keulen",
+   "nudeln": false,
+   "ohne_fleisch": false,
+   "kcal": 615,
+   "eiweiss": 40,
+   "foto_quelle": "F2",
+   "zutaten": [
+    {
+     "name": "Hähnchenkeulen",
+     "menge": "1 kg",
+     "key": "keulen",
+     "bedarf": 1000
+    },
+    {
+     "name": "Suppengrün",
+     "menge": "1 Bund",
+     "key": "suppengruen",
+     "bedarf": 1
+    },
+    {
+     "name": "Möhren",
+     "menge": "200 g",
+     "key": "moehren",
+     "bedarf": 200
+    },
+    {
+     "name": "Nudeln",
+     "menge": "200 g",
+     "key": "pasta",
+     "bedarf": 200
+    }
+   ],
+   "schritte": [
+    "Keulen in 2 l Salzwasser 45 Minuten leise kochen.",
+    "Gemüse würfeln und die letzten 15 Minuten mitkochen. Nudeln in einem zweiten Topf kochen.",
+    "Fleisch von den Knochen zupfen und mit den Nudeln zurück in die Suppe geben."
+   ]
+  },
+  {
+   "slug": "kartoffelsuppe-mit-wurstbaellchen",
+   "titel": "Kartoffelsuppe mit Wurstbällchen",
+   "portionen": 4,
+   "minuten": 40,
+   "gruppe": "bratwurst",
+   "nudeln": false,
+   "ohne_fleisch": false,
+   "kcal": 600,
+   "eiweiss": 21,
+   "foto_quelle": "F3",
+   "zutaten": [
+    {
+     "name": "Kartoffeln",
+     "menge": "1 kg",
+     "key": "kartoffeln",
+     "bedarf": 1000
+    },
+    {
+     "name": "Bratwurst",
+     "menge": "400 g",
+     "key": "bratwurst",
+     "bedarf": 400
+    },
+    {
+     "name": "Möhren",
+     "menge": "300 g",
+     "key": "moehren",
+     "bedarf": 300
+    },
+    {
+     "name": "Lauch",
+     "menge": "250 g",
+     "key": "lauch",
+     "bedarf": 250
+    },
+    {
+     "name": "Schlagsahne",
+     "menge": "100 ml",
+     "key": "sahne",
+     "bedarf": 100
+    },
+    {
+     "name": "Gemüsebrühe",
+     "menge": "2 TL",
+     "key": null,
+     "bedarf": 0
+    }
+   ],
+   "schritte": [
+    "Wurst aus der Pelle drücken und als kleine Bällchen rundum braten.",
+    "Kartoffeln, Möhren und Lauch klein schneiden und in 1 l Brühe 20 Minuten weich kochen.",
+    "Die Hälfte zerstampfen, Sahne und Bällchen dazugeben."
+   ]
+  },
+  {
+   "slug": "brokkolisuppe-mit-cheddar",
+   "titel": "Brokkolisuppe mit Cheddar",
+   "portionen": 4,
+   "minuten": 25,
+   "gruppe": "suppe",
+   "nudeln": false,
+   "ohne_fleisch": true,
+   "kcal": 460,
+   "eiweiss": 22,
+   "foto_quelle": "F4",
+   "zutaten": [
+    {
+     "name": "Brokkoli",
+     "menge": "1 kg",
+     "key": "brokkoli",
+     "bedarf": 1000
+    },
+    {
+     "name": "Kartoffeln",
+     "menge": "300 g",
+     "key": "kartoffeln",
+     "bedarf": 300
+    },
+    {
+     "name": "Cheddar",
+     "menge": "175 g",
+     "key": "cheddar",
+     "bedarf": 175
+    },
+    {
+     "name": "Schlagsahne",
+     "menge": "200 ml",
+     "key": "sahne",
+     "bedarf": 200
+    },
+    {
+     "name": "Zwiebel",
+     "menge": "1",
+     "key": "zwiebel",
+     "bedarf": 1
+    },
+    {
+     "name": "Gemüsebrühe",
+     "menge": "2 TL",
+     "key": null,
+     "bedarf": 0
+    }
+   ],
+   "schritte": [
+    "Brokkoli, Kartoffeln und Zwiebel klein schneiden und in 800 ml Brühe 15 Minuten kochen.",
+    "Fein pürieren und die Sahne dazugeben.",
+    "Cheddar unterrühren, bis er geschmolzen ist."
+   ]
+  },
+  {
+   "slug": "linsensuppe-mit-kartoffeln",
+   "titel": "Linsensuppe mit Kartoffeln",
+   "portionen": 4,
+   "minuten": 50,
+   "gruppe": "suppe",
+   "nudeln": false,
+   "ohne_fleisch": true,
+   "kcal": 480,
+   "eiweiss": 29,
+   "foto_quelle": "F5",
+   "zutaten": [
+    {
+     "name": "Tellerlinsen",
+     "menge": "400 g",
+     "key": "linsen",
+     "bedarf": 400
+    },
+    {
+     "name": "Kartoffeln",
+     "menge": "400 g",
+     "key": "kartoffeln",
+     "bedarf": 400
+    },
+    {
+     "name": "Möhren",
+     "menge": "300 g",
+     "key": "moehren",
+     "bedarf": 300
+    },
+    {
+     "name": "Lauch",
+     "menge": "250 g",
+     "key": "lauch",
+     "bedarf": 250
+    },
+    {
+     "name": "Zwiebel",
+     "menge": "1",
+     "key": "zwiebel",
+     "bedarf": 1
+    },
+    {
+     "name": "Tomatenmark",
+     "menge": "2 EL",
+     "key": null,
+     "bedarf": 0
+    },
+    {
+     "name": "Essig",
+     "menge": "2 EL",
+     "key": null,
+     "bedarf": 0
+    }
+   ],
+   "schritte": [
+    "Zwiebel und Tomatenmark anrösten. Linsen und 1,5 l Wasser dazugeben und 25 Minuten kochen.",
+    "Kartoffeln, Möhren und Lauch würfeln und 20 Minuten mitkochen.",
+    "Salzen und mit Essig abschmecken."
+   ]
+  }
+ ]
+}

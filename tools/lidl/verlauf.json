@@ -1,0 +1,82 @@
+{
+ "2026-12-14": {
+  "gebaut": "2026-12-12",
+  "quelle": "Prospekt, von Hand geprüft",
+  "gerichte": [
+   "burger-bowl-mit-cheddar",
+   "tomaten-mozzarella-nudeln",
+   "caesar-salad-mit-haehnchen",
+   "nudelauflauf-mit-wurstbaellchen",
+   "ofenkaese-mit-kartoffelspalten"
+  ],
+  "portion": {
+   "burger-bowl-mit-cheddar": 2.75,
+   "tomaten-mozzarella-nudeln": 1.39,
+   "caesar-salad-mit-haehnchen": 2.63,
+   "nudelauflauf-mit-wurstbaellchen": 1.45,
+   "ofenkaese-mit-kartoffelspalten": 1.57
+  },
+  "angebote": {
+   "haehnchen": [
+    "METZGERFRISCH Frische Hähnchen-Brustfilets",
+    "2 kg",
+    16.49
+   ],
+   "hack": [
+    "METZGERFRISCH Frisches Rinder-Hackfleisch",
+    "1 kg",
+    8.99
+   ],
+   "bratwurst": [
+    "METZGERFRISCH Frische grobe Bratwurst",
+    "1,2 kg",
+    4.99
+   ],
+   "garnelen": [
+    "DELUXE ASC White Tiger Garnelen",
+    "720 g",
+    9.99
+   ],
+   "butter": [
+    "KERRYGOLD Original Irische Butter",
+    "250 g",
+    0.99
+   ],
+   "mozzarella": [
+    "MILBONA Mozzarella",
+    "125 g",
+    0.75
+   ],
+   "cheddar": [
+    "MILBONA Cheddar",
+    "175 g",
+    1.59
+   ],
+   "parmesan": [
+    "MILBONA Parmigiano Reggiano",
+    "125 g",
+    2.79
+   ],
+   "ofenkaese": [
+    "MILBONA Käse für den Ofen",
+    "180 g",
+    1.99
+   ],
+   "tomatenmix": [
+    "Tomaten-Mix",
+    "500 g",
+    2.49
+   ],
+   "eisberg": [
+    "Eisbergsalat",
+    "Stück",
+    0.89
+   ],
+   "pasta": [
+    "BARILLA Pasta",
+    "1 kg",
+    1.69
+   ]
+  }
+ }
+}
