@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Lidl-Angebote einer Woche laden, Zutaten zuordnen, Gerichte rechnen und auswählen.
+"""Angebote einer Kette für eine Woche laden, Zutaten zuordnen, Gerichte rechnen und auswählen.
 
 Regel Nr. 1: lieber ein Angebot verpassen als ein falsches zeigen. Die Seite ist öffentlich.
 Nur Standardbibliothek, damit die GitHub Action nichts installieren muss.
@@ -35,8 +35,8 @@ def zielmontag(heute):
 
 
 # ── Laden ────────────────────────────────────────────────────────────────────
-def _hole(land):
-    u = API + '/products?' + urllib.parse.urlencode({'store': 'Lidl', 'region': land, 'limit': 2000})
+def _hole(land, markt):
+    u = API + '/products?' + urllib.parse.urlencode({'store': markt, 'region': land, 'limit': 2000})
     for versuch in range(3):
         try:
             with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'schlaukorb-site-build/1.0'}), timeout=120) as r:
@@ -48,9 +48,9 @@ def _hole(land):
             time.sleep(10)
 
 
-def rohdaten(montag, datei=None):
+def rohdaten(montag, datei=None, kette='lidl', markt='Lidl'):
     """{Bundesland: [Zeilen]} – aus einer von Hand geprüften Wochendatei, einer Testdatei oder der API."""
-    hand = os.path.join(HIER, 'wochen', montag.isoformat() + '.json')
+    hand = os.path.join(HIER, 'wochen', ('' if kette == 'lidl' else kette + '-') + montag.isoformat() + '.json')
     if datei:
         with open(datei, encoding='utf-8') as f:
             return json.load(f), 'Testdatei'
@@ -60,7 +60,12 @@ def rohdaten(montag, datei=None):
         bis = montag + timedelta(days=5)
         z = [dict(r, valid_from=r.get('valid_from') or montag.isoformat(), valid_to=r.get('valid_to') or bis.isoformat()) for r in d['angebote']]
         return {b: z for b in LAENDER}, 'Prospekt, von Hand geprüft'
-    return {b: _hole(b) for b in LAENDER}, 'API'
+    roh = {b: _hole(b, markt) for b in LAENDER}
+    if markt != 'Lidl':                                # Aldi gibt es nicht überall: nur Länder zählen, in denen die Kette verkauft
+        roh = {b: z for b, z in roh.items() if z}
+        if len(roh) < 5:
+            return {}, 'API'
+    return roh, 'API'
 
 
 def _norm(s):
@@ -101,6 +106,8 @@ def _z(s):
 def packung(detail):
     """(Menge, Einheit, Beschriftung) aus „Je 800 g, Abtropfgewicht: 720 g; 1 kg = 13.88". None, wenn unklar."""
     t = re.split(r'Standardpackung', detail or '')[0]
+    if re.search(r'GRATIS|\d FÜR \d|z\. ?B\.|\bca\.', t):
+        return None                                    # Preis gilt nur für mehrere Packungen, oder das Gewicht schwankt
     if re.search(r'kg-Preis', t):
         return None                                    # Stückware nach Gewicht: man kauft nie genau 1 kg
     m = re.search(r'Abtropfgewicht:?\s*' + ZAHL + r'\s*(kg|g)\b', t)
@@ -120,7 +127,26 @@ def packung(detail):
         return float(m.group(1)), 'st', m.group(1) + ' Stück'
     if re.search(r'\bJe\s+(Stück|Dose|Bund|Kopf)\b', t):
         return 1.0, 'st', 'Stück'
-    return None
+    return packung_aldi(t)
+
+
+def packung_aldi(t):
+    """Aldi schreibt „400-g-Packung; (1 kg = 8,98 €)", „1.000-g-Packung", „je 650–670-g-Glas" oder nur „300 g"."""
+    t = re.sub(r'\([^)]*\)', ' ', t)                    # Kilopreis in Klammern
+    if 'Abtropfgewicht' in t:
+        return None
+    t = re.sub(r'\b(\d)\.(\d{3})(?=-g\b)', r'\1\2', t)
+    if re.search(r'\d\s*x\s*\d', t):
+        return None
+    m = re.search(r'\b' + ZAHL + r'(?:–[\d.,]+)?-(kg|g|ml|l|L)-(?:Packung|Netz|Beutel|Flasche|Dose|Glas|Schale|Becher|Tube)\b', t) or re.match(r'\s*' + ZAHL + r'()?\s*(kg|g|ml|l)\s*(?:;|·|$)', t)
+    if m:
+        eh = (m.group(2) or m.group(3)).lower()
+        e, f = EINH[eh]
+        return _z(m.group(1)) * f, e, '%s %s' % (m.group(1), eh)
+    m = re.search(r'\b(\d+)er-Packung\b', t) or re.match(r'\s*(\d+) Stück\b', t)
+    if m:
+        return float(m.group(1)), 'st', m.group(1) + ' Stück'
+    return (1.0, 'st', 'Stück') if re.match(r'\s*Stück\s*(;|$)', t) else None
 
 
 def stimmig(preis, pk, detail):
@@ -128,7 +154,7 @@ def stimmig(preis, pk, detail):
     if pk[1] == 'st':
         return True
     soll = []
-    for m in re.finditer(r'1\s*(kg|l)\s*=\s*([\d.,/]+)', re.split(r'Normalpreis', detail or '')[0] or ''):
+    for m in re.finditer(r'1\s*(kg|l|Liter)\s*=\s*([\d.,/]+)', re.split(r'Normalpreis', detail or '')[0] or ''):
         soll += [_z(x) for x in m.group(2).strip('.,/').split('/') if re.fullmatch(r'\d+(?:[.,]\d+)?', x)]
     if not soll:
         return True
@@ -244,17 +270,17 @@ def beste(treffer, wahl, zutaten, n=12):
     return sorted(a, key=lambda x: REIHE.index(x['key'])), genutzt
 
 
-def hausmarke(s):
-    m = re.match(HAUSMARKEN, s)
+def hausmarke(s, marken=None):
+    m = re.match(marken or HAUSMARKEN, s)
     return anzeigename(m.group(1)) if m else ''
 
 
-def anzeigename(s, kurz=False):
+def anzeigename(s, kurz=False, marken=None):
     """„METZGERFRISCH Frisches Rinder-Hackfleisch" → „Metzgerfrisch Frisches Rinder-Hackfleisch" / kurz „Rinder-Hackfleisch"."""
     if kurz:
-        s = re.sub(HAUSMARKEN, '', s)
+        s = re.sub(marken or HAUSMARKEN, '', s)
         s = re.sub(r'^(Frische[rs]?|ASC|MSC)\s+', '', s)
-        s = re.sub(r'\s+XXL$', '', s)
+        s = re.sub(r'\s+XXL$', '', re.sub(r'\s+\d+(?:[.,]\d+)?\s*k?g$', '', s))
     def wort(m):
         w = m.group(0)
         return w if w in ('ASC', 'MSC', 'DOP', 'XXL', 'BBQ', 'TK') else w[0] + w[1:].lower()

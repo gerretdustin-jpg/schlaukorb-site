@@ -1,0 +1,67 @@
+{
+ "2026-12-14": {
+  "gebaut": "2026-12-13",
+  "quelle": "API",
+  "gerichte": [
+   "butter-chicken",
+   "nudeln-bolognese",
+   "brokkolisuppe-mit-cheddar",
+   "lachs-sahne-nudeln",
+   "huehnersuppe-mit-nudeln"
+  ],
+  "portion": {
+   "butter-chicken": 2.24,
+   "nudeln-bolognese": 1.36,
+   "brokkolisuppe-mit-cheddar": 1.29,
+   "lachs-sahne-nudeln": 2.15,
+   "huehnersuppe-mit-nudeln": 1.49
+  },
+  "angebote": {
+   "haehnchen": [
+    "Hähnchenbrustfilet-Teilstücke XXL",
+    "1,5 kg",
+    11.79
+   ],
+   "hack": [
+    "Gemischtes Hackfleisch XXL",
+    "1 kg",
+    4.99
+   ],
+   "lachs": [
+    "GOURMET FINEST CUISINE Schottischer Räucherlachs",
+    "100 g",
+    2.49
+   ],
+   "butter": [
+    "MEGGLE Feine Butter",
+    "250 g",
+    1.39
+   ],
+   "sahne": [
+    "MILSANI Schlagsahne",
+    "500 ml",
+    1.99
+   ],
+   "kartoffeln": [
+    "Speisekartoffeln",
+    "5 kg",
+    2.99
+   ],
+   "brokkoli": [
+    "Brokkoli",
+    "500 g",
+    0.99
+   ],
+   "moehren": [
+    "Speisemöhren",
+    "2 kg",
+    1.11
+   ],
+   "pasta": [
+    "BARILLA Fusilli No. 98",
+    "1 kg",
+    1.39
+   ]
+  }
+ }
+}

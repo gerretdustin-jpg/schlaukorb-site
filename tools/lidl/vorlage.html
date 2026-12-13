@@ -132,14 +132,14 @@
       <p class="woche">{{ZEITRAUM}}</p>
       <h1>{{H1}}</h1>
       <p class="alt" id="alt" hidden>Diese Angebote sind vorbei. Die neue Auswahl steht hier ab Sonntagvormittag.</p>
-      <p class="intro">{{INTRO}}</p>
+      <p class="intro">{{INTRO}}</p>{{NACHBAR}}
       <ul class="menue">
         {{MENUE}}
       </ul>
     </section>
 
     <section class="w teil">
-      <h2>{{ANZAHL}} Lidl-Angebote, mit denen du gut kochst</h2>
+      <h2>{{ANZAHL}} {{KOMP}}-Angebote, mit denen du gut kochst</h2>
       <p>{{TABELLENTEXT}}</p>
       <table>
         <thead><tr><th scope="col">Angebot</th><th scope="col">Preis</th><th scope="col">Kilopreis</th></tr></thead>
@@ -180,9 +180,9 @@
     </section>
 
     <section class="w klein">
-      <p>Stand {{STAND}}. Preise aus dem Lidl-Prospekt, ohne Gewähr. Angebote gibt es, solange der Vorrat reicht. Den ganzen Prospekt zeigt <a href="https://www.lidl.de/c/online-prospekte/s10005610" rel="noopener">Lidl auf lidl.de</a>.</p>
-      <p>Die Fotos sind mit KI erstellte Serviervorschläge. Schlaukorb ist eine unabhängige App und gehört nicht zu Lidl.</p>
-      <p>Mehr dazu: <a href="/ratgeber/angebote-rezepte-aldi-lidl-rewe/">So planst du deine Woche aus den Angeboten von Aldi, Lidl und REWE</a></p>
+      <p>Stand {{STAND}}. Preise aus dem {{KOMP}}-Prospekt, ohne Gewähr. Angebote gibt es, solange der Vorrat reicht. Den ganzen Prospekt zeigt <a href="{{PROSPEKT}}" rel="noopener">{{PROSPEKTTEXT}}</a>.</p>
+      <p>Die Fotos sind mit KI erstellte Serviervorschläge. Schlaukorb ist eine unabhängige App und gehört nicht zu {{KETTE}}.</p>
+      <p>Mehr dazu: <a href="/ratgeber/angebote-rezepte-aldi-lidl-rewe/">So planst du deine Woche aus den Angeboten von Aldi, Lidl und REWE</a></p>{{ANDERE}}
     </section>
   </main>
   <footer class="foot">

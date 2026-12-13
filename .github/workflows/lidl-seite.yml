@@ -1,7 +1,7 @@
-# Baut https://schlaukorb.app/angebote/lidl/ jeden Sonntag für die neue Woche.
+# Baut https://schlaukorb.app/angebote/{lidl,aldi-sued,aldi-nord}/ jeden Sonntag für die neue Woche.
 # Der Angebots-Lauf der App startet samstags um 22:00 UTC. Sind die Daten noch nicht da, versucht es der nächste Termin.
 # Fehlen sie am Montag immer noch, schlägt der Lauf fehl und GitHub schickt eine Mail. Die alte Seite bleibt stehen.
-name: Lidl-Seite
+name: Angebotsseiten
 
 on:
   schedule:
@@ -26,16 +26,24 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Seite bauen
-        run: python tools/lidl/build_lidl.py ${{ github.event.schedule == '37 6 * * 1' && '--streng' || '' }}
+      - name: Seiten bauen
+        id: bauen
+        # Eine Kette ohne Daten hält die anderen nicht auf. Gemeldet wird sie erst ganz am Ende.
+        run: |
+          fehlt=''
+          for k in lidl aldi-sued aldi-nord; do
+            python tools/lidl/build_lidl.py --kette $k ${{ github.event.schedule == '37 6 * * 1' && '--streng' || '' }} || fehlt="$fehlt $k"
+          done
+          echo "fehlt=$fehlt" >> "$GITHUB_OUTPUT"
       - name: Speichern
         id: speichern
         run: |
-          git add angebote sitemap.xml tools/lidl/verlauf.json
+          git add angebote sitemap.xml tools/lidl/verlauf*.json
           if git diff --cached --quiet; then echo "Nichts Neues."; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Lidl-Seite: neue Woche"
+          echo "ketten=$(git diff --cached --name-only -- angebote | cut -d/ -f2 | sort -u | xargs)" >> "$GITHUB_OUTPUT"
+          git commit -m "Angebotsseiten: neue Woche"
           git pull --rebase origin main
           git push origin HEAD:main
           echo "neu=ja" >> "$GITHUB_OUTPUT"
@@ -46,13 +54,19 @@ jobs:
         run: |
           # Ein Push aus einer Action stößt GitHub Pages nicht von selbst an
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
-          woche=$(grep -o 'data-woche="[0-9-]*"' angebote/lidl/index.html)
-          for i in $(seq 1 40); do
-            if curl -fsS "https://schlaukorb.app/angebote/lidl/?v=$GITHUB_RUN_ID$i" | grep -q "$woche"; then
-              echo "Live: $woche"
-              curl -fsS "https://api.indexnow.org/indexnow?url=https://schlaukorb.app/angebote/lidl/&key=683f3c28fd1ee5e8299925a749f31d80" || echo "IndexNow hat nicht geantwortet (nicht schlimm)"
-              exit 0
-            fi
-            sleep 15
+          for k in ${{ steps.speichern.outputs.ketten }}; do
+            woche=$(grep -o 'data-woche="[0-9-]*"' angebote/$k/index.html)
+            live=''
+            for i in $(seq 1 40); do
+              if curl -fsS "https://schlaukorb.app/angebote/$k/?v=$GITHUB_RUN_ID$i" | grep -q "$woche"; then live=ja; break; fi
+              sleep 15
+            done
+            if [ -z "$live" ]; then echo "$k nach 10 Minuten noch nicht live"; exit 1; fi
+            echo "$k live: $woche"
+            curl -fsS "https://api.indexnow.org/indexnow?url=https://schlaukorb.app/angebote/$k/&key=683f3c28fd1ee5e8299925a749f31d80" || echo "IndexNow hat nicht geantwortet (nicht schlimm)"
           done
-          echo "Nach 10 Minuten noch nicht live" && exit 1
+      - name: Fehlende Ketten melden
+        if: steps.bauen.outputs.fehlt != ''
+        run: |
+          echo "Ohne neue Woche:${{ steps.bauen.outputs.fehlt }}"
+          exit 1

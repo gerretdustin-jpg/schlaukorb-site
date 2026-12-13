@@ -1,0 +1,82 @@
+{
+ "2026-12-14": {
+  "gebaut": "2026-12-13",
+  "quelle": "API",
+  "gerichte": [
+   "kartoffelsuppe-mit-wurstbaellchen",
+   "pesto-haehnchen-nudeln",
+   "haehnchenkeulen-vom-blech",
+   "koettbullar-mit-kartoffelpueree",
+   "linsensuppe-mit-kartoffeln"
+  ],
+  "portion": {
+   "kartoffelsuppe-mit-wurstbaellchen": 1.17,
+   "pesto-haehnchen-nudeln": 2.59,
+   "haehnchenkeulen-vom-blech": 2.18,
+   "koettbullar-mit-kartoffelpueree": 1.97,
+   "linsensuppe-mit-kartoffeln": 0.63
+  },
+  "angebote": {
+   "haehnchen": [
+    "MEINE METZGEREI Hähnchen-Brustfilet-Teilstücke XXL",
+    "1,5 kg",
+    11.99
+   ],
+   "hack": [
+    "MEINE METZGEREI Gemischtes Hackfleisch XXL",
+    "1 kg",
+    6.99
+   ],
+   "keulen": [
+    "MEINE METZGEREI Hähnchen-Schenkel XXL",
+    "2 kg",
+    6.79
+   ],
+   "bratwurst": [
+    "MEINE METZGEREI Grobe Bratwurst",
+    "400 g",
+    2.29
+   ],
+   "lachs": [
+    "ALMARE Räucherlachs 300 g",
+    "300 g",
+    5.99
+   ],
+   "garnelen": [
+    "GOLDEN SEAFOOD Garnelen 720 g",
+    "720 g",
+    7.99
+   ],
+   "sahne": [
+    "MILSANI H-Schlagsahne",
+    "200 g",
+    0.69
+   ],
+   "kartoffeln": [
+    "NUR NUR NATUR Bio-Speisekartoffeln, festkochend",
+    "1,5 kg",
+    1.69
+   ],
+   "tomatenmix": [
+    "Datteltomaten",
+    "500 g",
+    1.39
+   ],
+   "moehren": [
+    "NUR NUR NATUR Bio-Karotten",
+    "1 kg",
+    1.11
+   ],
+   "pasta": [
+    "CUCINA Pasta al Bronzo",
+    "500 g",
+    1.0
+   ],
+   "walnuss": [
+    "FARMER NATURALS Walnusskerne Natur 500 g",
+    "500 g",
+    4.99
+   ]
+  }
+ }
+}
