@@ -83,18 +83,18 @@
   "gebaut": "2026-12-20",
   "quelle": "API",
   "gerichte": [
-   "butter-chicken",
+   "haehnchen-fajita-bowl",
    "brokkolisuppe-mit-cheddar",
-   "gebratener-reis-mit-garnelen",
-   "lachs-sahne-nudeln",
-   "cremige-paprika-nudeln"
+   "cremige-paprika-nudeln",
+   "nudeln-bolognese",
+   "gorgonzola-gnocchi-mit-walnuessen"
   ],
   "portion": {
-   "butter-chicken": 2.23,
+   "haehnchen-fajita-bowl": 2.66,
    "brokkolisuppe-mit-cheddar": 1.3,
-   "gebratener-reis-mit-garnelen": 1.75,
-   "lachs-sahne-nudeln": 1.97,
-   "cremige-paprika-nudeln": 1.86
+   "cremige-paprika-nudeln": 1.86,
+   "nudeln-bolognese": 2.07,
+   "gorgonzola-gnocchi-mit-walnuessen": 1.92
   },
   "angebote": {
    "haehnchen": [
@@ -141,6 +141,11 @@
     "KING’S CROWN Passierte Tomaten",
     "500 g",
     0.49
+   ],
+   "mais": [
+    "KING’S CROWN Sonnenmais",
+    "285 g",
+    0.69
    ],
    "sauerkraut": [
     "KING’S CROWN Weinsauerkraut",
