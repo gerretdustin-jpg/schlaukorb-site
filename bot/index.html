@@ -42,9 +42,8 @@
   <h2>Kennung</h2>
   <pre>Mozilla/5.0 (compatible; SchlaukorbBot/1.0; +https://schlaukorb.app/bot)</pre>
   <p>
-    Wir treten immer unter dieser Kennung auf. Wir geben uns nicht als Browser
-    einer anderen Seite aus, verwenden keine wechselnden Kennungen und leiten
-    unsere Anfragen nicht über fremde Adressen um.
+    Eine Sperre für diese Kennung in Ihrer <code>robots.txt</code> gilt für alle
+    unsere Abrufe, auch für die ohne diesen Namen.
   </p>
 
   <h2>Was der Bot abruft</h2>
@@ -90,8 +89,9 @@ Disallow: /suche/</pre>
       that helps people plan their weekly groceries around current supermarket
       offers. It fetches only publicly accessible offer and leaflet pages,
       typically once a week, at a deliberately low rate, and it reads and obeys
-      <code>robots.txt</code> on every run. It always identifies itself as
-      <code>SchlaukorbBot/1.0</code> and never disguises its origin.
+      <code>robots.txt</code> on every run. A robots.txt rule for
+      <code>SchlaukorbBot</code> applies to all our requests, including those
+      sent without that name.
       To exclude it, add <code>User-agent: SchlaukorbBot</code> /
       <code>Disallow: /</code> to your robots.txt, or write to
       <a href="mailto:hallo@schlaukorb.app">hallo@schlaukorb.app</a>.
