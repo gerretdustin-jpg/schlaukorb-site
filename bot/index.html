@@ -35,39 +35,35 @@
     <a href="https://schlaukorb.app">Schlaukorb</a> ist eine deutsche App, mit der
     Menschen ihren Wocheneinkauf entlang der aktuellen Angebote planen. Aus den
     Angeboten entstehen Rezeptvorschläge und eine fertige Einkaufsliste – die
-    Nutzerinnen und Nutzer gehen damit in den Markt. Wir verkaufen selbst nichts
-    und stehen zu keinem Händler im Wettbewerb.
+    Nutzerinnen und Nutzer gehen damit in den Markt. Wir verkaufen selbst
+    keine Lebensmittel und stehen zu keinem Händler im Wettbewerb.
   </p>
-
-  <h2>Kennung</h2>
-  <pre>Mozilla/5.0 (compatible; SchlaukorbBot/1.0; +https://schlaukorb.app/bot)</pre>
-  <p>
-    Nicht jeder unserer Abrufe trägt diese Kennung. Wenn Sie ganz sichergehen
-    möchten, schreiben Sie uns kurz, dann schließen wir Ihre Seite aus.
-  </p>
-
-  <h2>Was der Bot abruft</h2>
-  <table>
-    <tr><th>Umfang</th><td>Ausschließlich öffentlich zugängliche Angebots- und Prospektseiten. Keine Anmeldebereiche, keine Bestellwege, keine personenbezogenen Daten.</td></tr>
-    <tr><th>Häufigkeit</th><td>In der Regel ein Durchlauf pro Woche, wenn der neue Prospekt erscheint. Wenige Seitenaufrufe mit Pausen dazwischen.</td></tr>
-    <tr><th>Last</th><td>Wir begrenzen uns selbst und rufen Seiten nacheinander statt parallel ab. Wenn unser Bot bei Ihnen auffällt, ist etwas falsch – bitte melden Sie sich.</td></tr>
-    <tr><th>robots.txt</th><td>Wird bei jedem Durchlauf gelesen und befolgt.</td></tr>
-  </table>
 
   <h2>So schließen Sie uns aus</h2>
-  <p>Ein Eintrag in Ihrer <code>robots.txt</code> wirkt ab dem nächsten Durchlauf:</p>
+  <p>
+    Am sichersten mit einer kurzen E-Mail an
+    <a href="mailto:hallo@schlaukorb.app">hallo@schlaukorb.app</a>. Dann schließen wir
+    Ihre Seite aus.
+  </p>
+  <p>
+    Ein Teil unserer Abrufe richtet sich außerdem nach Ihrer <code>robots.txt</code>,
+    aber nicht jeder. Dort heißen wir <strong>SchlaukorbBot</strong>:
+  </p>
   <pre>User-agent: SchlaukorbBot
 Disallow: /</pre>
   <p>
-    Einzelne Bereiche sperren Sie genauso, zum Beispiel:
+    In den Abrufen selbst steht dieser Name in der Regel nicht.
   </p>
-  <pre>User-agent: SchlaukorbBot
-Disallow: /suche/</pre>
+
+  <h2>Was wir abrufen</h2>
+  <table>
+    <tr><th>Umfang</th><td>Öffentlich zugängliche Seiten: Angebote, Prospekte, Produktfotos und Marktlisten. Keine Anmeldebereiche, keine Bestellwege, keine personenbezogenen Daten.</td></tr>
+    <tr><th>Häufigkeit</th><td>Die großen Durchläufe sind rund um das Wochenende, wenn der neue Prospekt erscheint, bei manchen Ketten mehrmals bis Montag. An den übrigen Tagen kleinere Abrufe, zum Beispiel ob die Prospektseiten noch erreichbar sind.</td></tr>
+    <tr><th>Last</th><td>Wir möchten Ihre Seiten nicht belasten. Wenn unsere Abrufe bei Ihnen auffallen, melden Sie sich bitte, dann passen wir sie an.</td></tr>
+  </table>
   <p>
-    Sie müssen uns dafür nicht technisch blockieren.
-    Wenn Sie es lieber persönlich klären möchten, sind wir aber gern erreichbar –
-    und wenn Sie Ihre Angebote ohnehin als Datenschnittstelle bereitstellen,
-    nutzen wir lieber diese als Ihre Seiten.
+    Wenn Sie Ihre Angebote als Datenschnittstelle bereitstellen, nutzen wir lieber
+    diese als Ihre Seiten.
   </p>
 
   <h2>Kontakt</h2>
@@ -87,13 +83,14 @@ Disallow: /suche/</pre>
       <strong>SchlaukorbBot</strong> is the crawler of
       <a href="https://schlaukorb.app">Schlaukorb</a>, a German shopping-list app
       that helps people plan their weekly groceries around current supermarket
-      offers. It fetches only publicly accessible offer and leaflet pages,
-      typically once a week, at a deliberately low rate, and it reads and obeys
-      <code>robots.txt</code> on every run. Not every
-      request carries this name.
-      To exclude it, add <code>User-agent: SchlaukorbBot</code> /
-      <code>Disallow: /</code> to your robots.txt, or write to
-      <a href="mailto:hallo@schlaukorb.app">hallo@schlaukorb.app</a>.
+      offers. We read publicly accessible pages: offers, leaflets, product
+      photos and store lists. The large runs are around the weekend,
+      for some chains several times until Monday, with smaller checks on the
+      other days. To be excluded, please write to
+      <a href="mailto:hallo@schlaukorb.app">hallo@schlaukorb.app</a>; that is the
+      surest way. Some of our requests, but not all, also follow
+      <code>robots.txt</code>, under the name <code>SchlaukorbBot</code>. The
+      requests themselves usually do not carry this name.
     </p>
   </div>
 </body>
