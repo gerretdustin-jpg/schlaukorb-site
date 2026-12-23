@@ -42,8 +42,8 @@
   <h2>Kennung</h2>
   <pre>Mozilla/5.0 (compatible; SchlaukorbBot/1.0; +https://schlaukorb.app/bot)</pre>
   <p>
-    Eine Sperre für diese Kennung in Ihrer <code>robots.txt</code> gilt für alle
-    unsere Abrufe, auch für die ohne diesen Namen.
+    Nicht jeder unserer Abrufe trägt diese Kennung. Wenn Sie ganz sichergehen
+    möchten, schreiben Sie uns kurz, dann schließen wir Ihre Seite aus.
   </p>
 
   <h2>Was der Bot abruft</h2>
@@ -55,7 +55,7 @@
   </table>
 
   <h2>So schließen Sie uns aus</h2>
-  <p>Ein Eintrag in Ihrer <code>robots.txt</code> genügt. Er wirkt ab dem nächsten Durchlauf:</p>
+  <p>Ein Eintrag in Ihrer <code>robots.txt</code> wirkt ab dem nächsten Durchlauf:</p>
   <pre>User-agent: SchlaukorbBot
 Disallow: /</pre>
   <p>
@@ -64,7 +64,7 @@ Disallow: /</pre>
   <pre>User-agent: SchlaukorbBot
 Disallow: /suche/</pre>
   <p>
-    Sie müssen uns dafür nicht technisch blockieren und uns nicht schreiben.
+    Sie müssen uns dafür nicht technisch blockieren.
     Wenn Sie es lieber persönlich klären möchten, sind wir aber gern erreichbar –
     und wenn Sie Ihre Angebote ohnehin als Datenschnittstelle bereitstellen,
     nutzen wir lieber diese als Ihre Seiten.
@@ -89,9 +89,8 @@ Disallow: /suche/</pre>
       that helps people plan their weekly groceries around current supermarket
       offers. It fetches only publicly accessible offer and leaflet pages,
       typically once a week, at a deliberately low rate, and it reads and obeys
-      <code>robots.txt</code> on every run. A robots.txt rule for
-      <code>SchlaukorbBot</code> applies to all our requests, including those
-      sent without that name.
+      <code>robots.txt</code> on every run. Not every
+      request carries this name.
       To exclude it, add <code>User-agent: SchlaukorbBot</code> /
       <code>Disallow: /</code> to your robots.txt, or write to
       <a href="mailto:hallo@schlaukorb.app">hallo@schlaukorb.app</a>.
