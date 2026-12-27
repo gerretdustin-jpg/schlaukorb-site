@@ -138,5 +138,55 @@
     0.79
    ]
   }
+ },
+ "2026-12-28": {
+  "gebaut": "2026-12-27",
+  "quelle": "API",
+  "gerichte": [
+   "koettbullar-mit-kartoffelpueree",
+   "nudeln-bolognese",
+   "lachs-sahne-nudeln",
+   "tomaten-mozzarella-nudeln",
+   "gebratener-reis-mit-garnelen"
+  ],
+  "portion": {
+   "koettbullar-mit-kartoffelpueree": 2.54,
+   "nudeln-bolognese": 1.97,
+   "lachs-sahne-nudeln": 2.4,
+   "tomaten-mozzarella-nudeln": 1.39,
+   "gebratener-reis-mit-garnelen": 1.72
+  },
+  "angebote": {
+   "hack": [
+    "METZGERFRISCH Frisches Rinder-Hackfleisch",
+    "500 g",
+    4.69
+   ],
+   "lachs": [
+    "DELUXE Schottischer Räucherlachs",
+    "300 g",
+    7.99
+   ],
+   "garnelen": [
+    "DELUXE MSC Garnelen",
+    "900 g",
+    8.99
+   ],
+   "butter": [
+    "ARLA Kaergarden Butter",
+    "250 g",
+    1.39
+   ],
+   "tomatenmix": [
+    "Dattelcherrytomaten",
+    "500 g",
+    1.89
+   ],
+   "pasta": [
+    "DELVERDE Pasta",
+    "1 kg",
+    1.69
+   ]
+  }
  }
 }
