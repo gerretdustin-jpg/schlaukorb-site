@@ -63,5 +63,120 @@
     1.39
    ]
   }
+ },
+ "2026-12-21": {
+  "gebaut": "2026-12-20",
+  "quelle": "API",
+  "gerichte": [
+   "nudeln-mit-hackbaellchen",
+   "haehnchenkeulen-vom-blech",
+   "ofenkaese-mit-kartoffelspalten",
+   "pesto-haehnchen-nudeln",
+   "gebratener-reis-mit-garnelen"
+  ],
+  "portion": {
+   "nudeln-mit-hackbaellchen": 2.76,
+   "haehnchenkeulen-vom-blech": 2.18,
+   "ofenkaese-mit-kartoffelspalten": 1.53,
+   "pesto-haehnchen-nudeln": 2.93,
+   "gebratener-reis-mit-garnelen": 1.94
+  },
+  "angebote": {
+   "haehnchen": [
+    "Hähnchenbrustfilet-Teilstücke",
+    "600 g",
+    5.19
+   ],
+   "hack": [
+    "FAIR & GUT Rinderhackfleisch XXL",
+    "800 g",
+    7.29
+   ],
+   "keulen": [
+    "MEINE METZGEREI Hähnchenschenkel mit Rückenstück XXL",
+    "2 kg",
+    6.99
+   ],
+   "lachs": [
+    "GOLDEN SEAFOOD Räucherlachs XXL",
+    "220 g",
+    3.99
+   ],
+   "garnelen": [
+    "GOLDEN SEAFOOD Garnelen XXL",
+    "400 g",
+    4.99
+   ],
+   "ofenkaese": [
+    "ROUGETTE Ofenkäse",
+    "320 g",
+    3.49
+   ],
+   "spitzpaprika": [
+    "Spitzpaprika rot",
+    "500 g",
+    1.49
+   ],
+   "pasta": [
+    "BARILLA Collezione Linguine",
+    "500 g",
+    1.29
+   ]
+  }
+ },
+ "2026-12-28": {
+  "gebaut": "2026-12-27",
+  "quelle": "API",
+  "gerichte": [
+   "burger-bowl-mit-cheddar",
+   "caesar-salad-mit-haehnchen",
+   "linsensuppe-mit-kartoffeln",
+   "kartoffel-tortilla-mit-salat",
+   "kartoffelsuppe-mit-wurstbaellchen"
+  ],
+  "portion": {
+   "burger-bowl-mit-cheddar": 2.13,
+   "caesar-salad-mit-haehnchen": 2.85,
+   "linsensuppe-mit-kartoffeln": 0.61,
+   "kartoffel-tortilla-mit-salat": 1.69,
+   "kartoffelsuppe-mit-wurstbaellchen": 1.55
+  },
+  "angebote": {
+   "haehnchen": [
+    "Hähnchen-Geschnetzeltes",
+    "400 g",
+    3.79
+   ],
+   "hack": [
+    "Gemischtes Hackfleisch",
+    "500 g",
+    3.19
+   ],
+   "butter": [
+    "Rama mit Butter XXL",
+    "400 g",
+    1.99
+   ],
+   "joghurt": [
+    "LYTTOS Joghurt nach griechischer Art XXL",
+    "1,1 kg",
+    1.99
+   ],
+   "kartoffeln": [
+    "Raclette-Kartoffeln",
+    "1,5 kg",
+    1.39
+   ],
+   "tomatenmix": [
+    "Cherrydatteltomaten XXL",
+    "1 kg",
+    2.49
+   ],
+   "moehren": [
+    "BIO Speisemöhren",
+    "1 kg",
+    1.11
+   ]
+  }
  }
 }

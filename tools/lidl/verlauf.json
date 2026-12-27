@@ -78,5 +78,115 @@
     1.69
    ]
   }
+ },
+ "2026-12-21": {
+  "gebaut": "2026-12-20",
+  "quelle": "API",
+  "gerichte": [
+   "huehnersuppe-mit-nudeln",
+   "butter-chicken",
+   "lachs-sahne-nudeln",
+   "gebratener-reis-mit-garnelen",
+   "quesadillas-mit-cheddar-und-bohnen"
+  ],
+  "portion": {
+   "huehnersuppe-mit-nudeln": 1.35,
+   "butter-chicken": 2.44,
+   "lachs-sahne-nudeln": 2.51,
+   "gebratener-reis-mit-garnelen": 2.02,
+   "quesadillas-mit-cheddar-und-bohnen": 1.99
+  },
+  "angebote": {
+   "haehnchen": [
+    "METZGERFRISCH Frische Hähnchen-Brustfilets",
+    "600 g",
+    4.99
+   ],
+   "keulen": [
+    "METZGERFRISCH Frische Hähnchenschenkel",
+    "2,5 kg",
+    8.49
+   ],
+   "lachs": [
+    "DELUXE Schottischer Räucherlachs",
+    "300 g",
+    7.99
+   ],
+   "garnelen": [
+    "FISCHERSTOLZ ASC White Tiger Garnelen",
+    "600 g",
+    7.99
+   ],
+   "butter": [
+    "WEIHENSTEPHAN Butter",
+    "250 g",
+    0.95
+   ],
+   "pasta": [
+    "BARILLA Collezione",
+    "500 g",
+    1.29
+   ],
+   "kidney": [
+    "FRESHONA Kidney Bohnen",
+    "360 g",
+    0.55
+   ],
+   "mais": [
+    "FRESHONA Sonnenmais",
+    "285 g",
+    0.79
+   ]
+  }
+ },
+ "2026-12-28": {
+  "gebaut": "2026-12-27",
+  "quelle": "API",
+  "gerichte": [
+   "koettbullar-mit-kartoffelpueree",
+   "nudeln-bolognese",
+   "lachs-sahne-nudeln",
+   "tomaten-mozzarella-nudeln",
+   "gebratener-reis-mit-garnelen"
+  ],
+  "portion": {
+   "koettbullar-mit-kartoffelpueree": 2.54,
+   "nudeln-bolognese": 1.97,
+   "lachs-sahne-nudeln": 2.4,
+   "tomaten-mozzarella-nudeln": 1.39,
+   "gebratener-reis-mit-garnelen": 1.72
+  },
+  "angebote": {
+   "hack": [
+    "METZGERFRISCH Frisches Rinder-Hackfleisch",
+    "500 g",
+    4.69
+   ],
+   "lachs": [
+    "DELUXE Schottischer Räucherlachs",
+    "300 g",
+    7.99
+   ],
+   "garnelen": [
+    "DELUXE MSC Garnelen",
+    "900 g",
+    8.99
+   ],
+   "butter": [
+    "ARLA Kaergarden Butter",
+    "250 g",
+    1.39
+   ],
+   "tomatenmix": [
+    "Dattelcherrytomaten",
+    "500 g",
+    1.89
+   ],
+   "pasta": [
+    "DELVERDE Pasta",
+    "1 kg",
+    1.69
+   ]
+  }
  }
 }

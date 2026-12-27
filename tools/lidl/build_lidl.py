@@ -89,7 +89,7 @@ def woche_rechnen(montag, datei=None):
                 pass
     wahl = A.auswahl([A.rechnen(g, treffer, zutaten) for g in bibliothek], zuletzt)
     tabelle, genutzt = A.beste(treffer, wahl, zutaten)
-    if len(tabelle) < 8 or len(wahl) < 5 or sum(a['von'] <= montag.isoformat() for a in tabelle) < 3:
+    if len(tabelle) < 6 or len(wahl) < 5 or sum(a['von'] <= montag.isoformat() for a in tabelle) < 3:
         raise NochNicht('%s: %d bundesweite Zeilen, %d passende Angebote, %d Gerichte' % (montag, len(zeilen), len(tabelle), len(wahl)))
     return {'montag': montag, 'bis': date.fromisoformat(Counter(a['bis'] for a in tabelle).most_common(1)[0][0]), 'wahl': wahl, 'tabelle': tabelle,
             'genutzt': genutzt, 'quelle': quelle, 'verlauf': verlauf, 'zutaten': zutaten}
@@ -103,7 +103,8 @@ def aufmacher(w):
     gleich = [a for a in w['tabelle'] if a['von'] <= w['montag'].isoformat()]      # der Satz beginnt mit „Ab Montag"
     fleisch = sorted((a for a in gleich if a['key'] in A.TEILE[0][1] and lohnt(a) < 0.95), key=lambda a: (a['key'] not in ('hack', 'haehnchen'), lohnt(a)))
     rest = sorted((a for a in gleich if a['key'] not in A.TEILE[0][1]), key=lohnt)
-    return (fleisch[:1] + rest)[:3]
+    top = fleisch[:1] + rest + fleisch[1:]                                        # dünne Woche (Weihnachten 2026): dann eben zweimal Fleisch
+    return (top + [a for a in gleich if a not in top] + [a for a in w['tabelle'] if a not in gleich])[:3]
 
 
 def gericht_html(g, i, montag):
